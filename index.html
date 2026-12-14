@@ -1,0 +1,2349 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#101216">
+<title>Прототип 3</title>
+<style>
+:root{
+ color-scheme:dark;--bg:#101216;--card:#1a1e24;--line:#31363e;--soft:#aab1bf;--txt:#f2f4f8;
+ --lime:#c0f578;--mint:#63dfbf;--coral:#ff8078;--gold:#ffcf74;--violet:#b8a4ff;
+ --gap:clamp(14px,2.4vh,24px);--round:16px;
+ font-family:"Segoe UI Variable","Segoe UI",system-ui,sans-serif;font-variant-numeric:tabular-nums;
+}
+*{box-sizing:border-box}
+body{margin:0;color:var(--txt);background:var(--bg);min-height:100svh;font-size:15px;-webkit-font-smoothing:antialiased}
+button{border:0;border-radius:10px;font:inherit;font-weight:600;cursor:pointer;touch-action:manipulation;user-select:none;transition:background .12s,border-color .12s,filter .12s,transform .12s;color:inherit;background:transparent;display:inline-flex;align-items:center;justify-content:center;gap:8px;white-space:nowrap;line-height:1.15}
+button:focus-visible,summary:focus-visible{outline:2px solid var(--lime);outline-offset:3px}
+button:disabled{cursor:default}
+button:not(:disabled):active{transform:translateY(1px)}
+button:not(:disabled):hover{filter:brightness(1.13)}
+button:focus:not(:focus-visible){outline:0}
+svg{display:block;width:19px;height:19px;flex-shrink:0;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+h1,h2,h3,p{margin:0} [hidden]{display:none!important}
+small{font-size:13px;font-weight:500;color:var(--soft)}b,strong{font-weight:650}
+kbd{font:600 12px/1 "Segoe UI",sans-serif;border:1px solid #ffffff26;color:#c7cdd7;background:#ffffff06;padding:4px 6px;border-radius:5px}
+.wrap{width:min(1080px,93%);margin:0 auto}
+header{border-bottom:1px solid #ffffff12;background:#14171c}
+header .wrap,.line,.row,.tools,.brand,.numbers,.action,.bank,.price,.item-head,.item-foot{display:flex;align-items:center}
+.line,.item-head,.item-foot,header .wrap{justify-content:space-between}
+header .wrap{height:clamp(60px,8.5vh,80px)}
+.tools{gap:7px}.brand{gap:12px}
+h1{font-size:20px;letter-spacing:-.55px;font-weight:680;white-space:nowrap}
+.mark{display:flex;align-items:flex-end;gap:3px;transform:skewX(-19deg);margin:0 3px}
+.mark i{width:7px;height:21px;border-radius:1.5px;background:var(--lime)}
+.mark i:first-child{height:11px;opacity:.5}.mark i:nth-child(2){height:16px;opacity:.78}
+.bank{gap:7px;font-size:17px;margin-right:10px;padding-right:20px;border-right:1px solid var(--line);height:26px}
+.money{color:var(--gold);display:inline-flex;align-items:center;gap:5px}
+.money svg{width:16px;height:16px;stroke-width:2.1}
+.iconBtn,.minor{padding:0 12px;min-height:38px;border-radius:9px;color:#d4d8e1;font-size:14px;gap:7px;border:1px solid var(--line);background:#1b1f26}
+.iconBtn{width:40px;padding:0}
+.minor:hover,.iconBtn:hover,.plain:hover{background:#292e37}
+#speed{min-width:76px}
+main.wrap{padding:clamp(18px,3.8vh,44px) 0 28px}
+.status{display:flex;gap:clamp(22px,4vw,70px);align-items:center;margin-bottom:var(--gap);min-height:56px}
+.wave h2{font-size:clamp(26px,3.1vw,36px);line-height:1.05;font-weight:680;letter-spacing:-1.35px}
+.wave h2 small{font-size:.64em;letter-spacing:-.5px;color:#969ead}
+.numbers{gap:clamp(24px,4vw,68px)}
+.numbers div{display:grid;gap:3px}
+.numbers strong{font-size:22px;letter-spacing:-.45px}
+#loot{color:var(--txt)}
+#reward{color:var(--gold)}
+.action{margin-left:auto;justify-content:flex-end;gap:10px}
+.primary,.take{height:50px;padding:0 21px;gap:9px;border-radius:11px;font-size:16px;font-weight:670;letter-spacing:-.2px}
+.primary{background:var(--lime);color:#18240e;box-shadow:0 2px 6px #0002}
+.primary svg{width:18px;height:18px;stroke-width:2.25}
+#go{min-width:162px}
+#go.live{background:#262b34;border:1px solid #414753;color:var(--txt);box-shadow:none}
+.take{background:#30291e;color:var(--gold);border:1px solid #675033}
+.bar{position:relative;height:clamp(12px,1.85vh,17px);overflow:hidden;background:#323944;border-radius:4px}
+.bar>i,.gauge b,.coolfill{position:absolute;inset:0;transform-origin:left center}
+.bar .actual{background:var(--t);z-index:1}
+.bar .ghost{background:#dce1ec;opacity:.52;transition:transform .39s ease-out}
+.bar::after{content:'';position:absolute;inset:0;background:repeating-linear-gradient(90deg,transparent 0 calc(10% - 1.5px),#151a2480 calc(10% - 1.5px) 10%);z-index:2}
+#links .road{fill:none;stroke:#ffffff25;stroke-width:1.4;stroke-dasharray:3 5}
+#links .route{fill:none;stroke-width:2;stroke-dasharray:22 160;stroke-dashoffset:24;opacity:0}
+#links .route.ping{animation:move .30s cubic-bezier(.15,.55,.42,1)}
+@keyframes move{0%{opacity:1;stroke-dashoffset:24}80%{opacity:1}100%{opacity:0;stroke-dashoffset:-100}}
+@keyframes float{0%{transform:translate(0,6px) scale(.8);opacity:0}14%{opacity:1;transform:translate(0,0) scale(1.1)}72%{opacity:1}100%{opacity:0;transform:translate(var(--dx),-42px)}}
+.items-heading h3{font-size:19px;letter-spacing:-.4px;font-weight:620}
+.items-heading .row{gap:8px}
+#spent{color:var(--soft);font-size:14px}
+#spent svg{height:14px;width:14px}
+.cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:13px}
+.item{position:relative;isolation:isolate;overflow:hidden;white-space:normal;background:#1b1f26;border:1px solid #343943;display:flex;flex-direction:column;justify-content:space-between;align-items:stretch;color:var(--txt);border-radius:14px;text-align:left;padding:clamp(14px,2vh,20px) clamp(14px,1.65vw,22px);gap:10px}
+.item.heal{--accent:var(--mint)}.item.crit{--accent:var(--gold)}.item.fast{--accent:var(--violet)}
+.item-head{gap:10px;justify-content:flex-start}
+.item-head strong{font-size:clamp(16px,1.55vw,19px);letter-spacing:-.4px;line-height:1.1}
+.item-head kbd{margin-left:auto}
+.item-icon{display:inline-grid;place-items:center;flex-shrink:0;background:color-mix(in srgb,var(--accent) 12%,transparent);color:var(--accent);height:34px;width:34px;border-radius:10px}
+.item-icon svg{width:21px;height:21px;stroke-width:2.4}
+.item .desc{font-size:14px;font-weight:450;color:#c6cbd4;line-height:1.35;text-wrap:pretty}
+.desc .brief{display:none}
+.item-foot{gap:6px;min-height:19px;font-size:14px}
+.price{gap:6px;font-weight:630}
+.cd{font-weight:520;font-size:13px;color:var(--soft);display:inline-flex;align-items:center;gap:6px}
+.cd svg{width:15px;height:15px}
+.item:not(:disabled){border-color:color-mix(in srgb,var(--accent) 44%,#303845);background:linear-gradient(115deg,color-mix(in srgb,var(--accent) 7%,transparent),transparent),#1b2027}
+.item:not(:disabled):hover{border-color:var(--accent)}
+.item:disabled.inactive>*:not(.coolfill){opacity:.58}
+.item.running .cd{color:var(--accent);font-weight:650}
+.item.running{border-color:var(--accent)}
+.item .coolfill{background:#ffffff09;z-index:-1;transform:scaleX(0)}
+.item.running .coolfill{background:color-mix(in srgb,var(--accent) 11%,transparent)}
+.item.broke .price{color:var(--coral)}
+.footline{display:flex;align-items:center;justify-content:space-between;gap:20px;color:#9da6b5;margin-top:15px;font-size:13px;line-height:1.5}
+.footline .row{gap:8px}
+.footline svg{width:16px;height:16px}
+.plain{font-size:13px;padding:6px 9px;color:#c3ccd9;white-space:nowrap}
+.plain svg{width:16px;height:16px}
+#boosts{color:var(--violet);gap:6px;font-size:14px}
+#boosts b{font-weight:600}
+#shortcuts{margin-top:16px;display:flex;align-items:center;gap:7px;flex-wrap:wrap}
+dialog{background:#1b1f26;color:var(--txt);border:1px solid #424852;border-radius:19px;max-width:min(94vw,560px);width:100%;margin:auto;box-shadow:0 20px 85px #0007;padding:26px;max-height:92svh;overscroll-behavior:contain}
+dialog::backdrop{background:#06090dcc;backdrop-filter:blur(4px)}
+dialog h2{font-size:24px;letter-spacing:-.7px;font-weight:650}
+dialog p,dialog li,dialog td{font-size:14px;color:#c2c9d3;line-height:1.5}
+dialog p{margin:10px 0 14px}
+dialog p b,dialog li b{color:var(--txt)}
+dialog .dialog-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:18px}
+dialog .close{min-height:34px;width:34px}
+dialog ol{padding-left:22px;margin:0 0 12px}
+dialog li{padding-left:5px;margin-bottom:8px}
+dialog li::marker{font-weight:600;color:var(--lime)}
+dialog hr{border:0;border-bottom:1px solid var(--line);margin:18px 0}
+dialog .dialog-actions{display:flex;gap:10px;align-items:center;justify-content:flex-end;margin-top:20px;flex-wrap:wrap}
+dialog .dialog-actions button{height:44px}
+#rules details{color:var(--soft);font-size:14px;margin-top:18px}
+summary{cursor:pointer}
+#rules .danger{color:#ff9a94}
+.end-value{font-size:30px;font-weight:700;letter-spacing:-.9px;color:var(--lime)}
+.minus{color:var(--coral)}
+dl{margin:16px 0 0}
+dl>div{display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid var(--line);padding:10px 0;gap:12px}
+dt{color:#bac2ce;font-size:14px}
+dd{white-space:nowrap;margin:0;font-weight:600}
+#report .primary{width:100%;margin-top:20px}
+#toast{position:fixed;bottom:18px;left:50%;transform:translateX(-50%);border-radius:10px;color:var(--txt);background:#333a46;box-shadow:0 4px 24px #0004;font-size:14px;padding:10px 16px;z-index:2;text-align:center;pointer-events:none}
+#toast:empty{display:none}
+
+/* Поле боя */
+:root{--accent:#b9a2ff;--pad:clamp(12px,1.5vw,20px);--lane:clamp(97px,13.4svh,133px);--layout:21% minmax(0,1fr) 9% minmax(0,1fr)}
+.wrap{width:min(1110px,93%)}
+header .wrap{height:clamp(55px,8svh,74px)}
+main.wrap{padding:clamp(14px,3.8svh,44px) 0 18px}
+.status{min-height:50px;margin-bottom:clamp(14px,2.4svh,24px);gap:clamp(26px,4vw,60px)}
+.numbers{gap:clamp(22px,3.3vw,48px)}
+.wave{white-space:nowrap}
+.wave h2{font-size:clamp(26px,2.8vw,34px);font-weight:680}
+#roster{height:48px;padding:0 16px;font-size:15px}
+#go,.take{height:48px}
+#arena{background:linear-gradient(100deg,#191e25 0%,#181d24 60%,#211e25 100%);border:1px solid #343943;position:relative;overflow:hidden;border-radius:var(--round)}
+.boardTop,#board{display:grid;grid-template-columns:var(--layout);padding:0 var(--pad)}
+.boardTop{align-items:center;background:#0001;border-bottom:1px solid #ffffff12;height:clamp(44px,6svh,58px)}
+#aboutUlt{padding:0;justify-self:start;gap:8px;color:#cebaff;font-size:15px;min-height:36px}
+#aboutUlt svg:last-child{width:15px;opacity:.73}
+#aboutUlt:hover{color:#f5edff}
+.team{display:flex;align-items:center;gap:9px;color:var(--mint);font-size:15px;font-weight:650;padding-inline:14px}
+.team::before{content:"";width:8px;height:8px;border-radius:50%;background:currentColor;box-shadow:0 0 10px color-mix(in srgb,currentColor 36%,transparent)}
+.team.right{color:var(--coral);flex-direction:row-reverse;padding:0}
+#clock{display:flex;justify-content:center;align-items:center;gap:6px;color:#d0d5df;font-size:14px}
+#clock svg{width:16px}
+#abilities,#home,#away,#join{min-width:0}
+#abilities,#home,#away{display:grid;grid-template-rows:repeat(3,var(--lane));align-items:center}
+#abilities{padding-right:clamp(6px,1.2vw,16px)}
+#home{--t:var(--mint)}
+#away{--t:var(--coral)}
+#join{position:relative}
+#links{width:100%;height:100%;position:absolute;inset:0;overflow:visible}
+.unit{isolation:isolate;position:relative;display:grid;align-content:center;gap:8px;width:100%;min-width:0;height:calc(100% - 13px);border:1px solid transparent;text-align:left;background:transparent;transition:background .15s,border-color .15s}
+#home .unit{padding:0 13px;grid-template-columns:minmax(0,1fr);justify-items:stretch}
+#home .unit[aria-pressed=true]{background:#63dfbf0c;border-color:#63dfbf52}
+#home .unit:not(:disabled):hover{background:#63dfbf13;border-color:#63dfbf60}
+#away .unit{padding-left:12px}
+.unit-top,.subline,.identity,.health,.stat,.fxtext{display:flex;align-items:center;gap:6px;min-width:0}
+.unit-top,.subline{justify-content:space-between}
+#away .unit-top,#away .subline,#away .identity{flex-direction:row-reverse}
+.identity strong{font-size:clamp(16px,1.53vw,19px);font-weight:630;letter-spacing:-.3px;white-space:nowrap}
+.identity svg{width:15px;height:15px;color:var(--mint)}
+#home [aria-pressed=false] .identity svg{display:none}
+.health{font-size:16px;font-weight:600;white-space:nowrap;gap:4px}
+.health small{color:#a7afbe}
+.low .health b{color:#ffb077}
+.gauge,.bar{display:block}
+.bar{height:clamp(10px,1.66svh,17px)}
+#away .bar>i,#away .gauge i{transform-origin:right center}
+.gauge{width:100%;height:3px;overflow:hidden;position:relative;background:#383f4c;border-radius:2px;margin-top:5px}
+.gauge i{position:absolute;background:#ccd4df;inset:0;transform-origin:left center}
+.stat,.fxtext{font-size:13px;font-weight:500;line-height:1.15;white-space:nowrap}
+.stat{color:#aeb6c5}
+.stat svg,.fxtext svg{width:14px;height:14px}
+.fxtext{color:var(--gold);font-size:12px;gap:5px}
+.fxtext i{font-style:normal;display:inline-flex;align-items:center;gap:1px}
+.fxtext i[data-fx="shield"]{color:#80c8ff}
+.fxtext i[data-fx="fast"]{color:var(--violet)}
+.fxtext i[data-fx="crit"]{color:var(--gold)}
+.unit.dead .identity,.unit.dead .health,.unit.dead .stat,.unit.dead .bar,.unit.dead .gauge{opacity:.42}
+.unit.immune .bar .actual{background:#93d0ff}
+.unit.immune .bar{box-shadow:0 0 0 2px #80c8ff8c}
+.unit.rapid .gauge i{background:var(--violet)}
+.unit.crit .gauge i{background:var(--gold)}
+#home .unit.dead[aria-pressed=true]{border-color:#ff80784d;background:#ff80780a}
+.unit .float{pointer-events:none;position:absolute;z-index:5;bottom:40%;right:28%;color:var(--txt);font-size:16px;font-weight:700;animation:float .74s ease-out forwards;background:#191e28eb;padding:2px 6px;border-radius:5px;white-space:nowrap}
+#away .float{left:28%;right:auto}
+.unit .big{font-size:19px;color:var(--gold)}
+.unit .good{color:var(--mint)}
+.unit .blocked{color:#90d7ff}
+#callout{position:absolute;left:50%;top:5px;transform:translateX(-50%);padding:6px 12px;border-radius:9px;background:#303044;color:#f0eaff;pointer-events:none;font-size:14px;font-weight:600;white-space:nowrap;box-shadow:0 2px 12px #0004}
+#callout:empty{display:none}
+#callout.high{color:#2e210c;background:var(--gold)}
+.ult{--charge:#b8a1fa;position:relative;display:flex;flex-direction:column;justify-content:center;align-items:stretch;text-align:left;height:calc(100% - 13px);width:100%;background:#252531;border:1px solid #3a394b;padding:0 clamp(9px,1.1vw,16px);border-radius:11px;gap:7px;isolation:isolate;overflow:hidden}
+.ult .uname,.ult .utext{display:flex;align-items:center;gap:7px}
+.uname{color:#ddd5f7;font-size:15px;font-weight:620;letter-spacing:-.16px}
+.uname svg{width:17px;height:17px;color:var(--charge)}
+.uname kbd{margin-left:auto;background:#ffffff0b}
+.utext{font-size:12px;font-weight:500;justify-content:space-between;color:#b9b8cb}
+.utext em{font-style:normal;font-weight:600;color:#ddd5f7}
+.segs{display:grid;grid-template-columns:repeat(3,1fr);gap:5px}
+.segs i{display:block;height:8px;position:relative;overflow:hidden;border-radius:2px;background:#434359}
+.segs i b{position:absolute;inset:0;transform:scaleX(0);transform-origin:left;background:var(--charge);opacity:.64}
+.segs .full b{opacity:1}
+.ult[data-tier="2"]{--charge:#a5dbff}
+.ult[data-tier="3"]{--charge:#ffce72}
+.ult.loaded{background:linear-gradient(110deg,color-mix(in srgb,var(--charge) 12%,#1b1f26),#22242f);border-color:color-mix(in srgb,var(--charge) 47%,#32343e)}
+.ult.loaded .uname,.ult.loaded .utext em,.ult.loaded kbd{color:var(--charge)}
+.ult.loaded kbd{border-color:color-mix(in srgb,var(--charge) 60%,transparent)}
+.ult:not(:disabled):hover{background:color-mix(in srgb,var(--charge) 20%,#1c1e28)}
+.ult:not(:disabled)[data-tier="3"]{border-color:var(--gold);box-shadow:0 0 16px #fbbf5224}
+.ult:not(:disabled)[data-tier="3"] .utext em{font-weight:700}
+.ult.out{opacity:.45}
+.item-head strong,.item .desc{white-space:nowrap}
+.item .item-head strong{line-height:1.24}
+.items-heading{margin:clamp(12px,2svh,22px) 0 10px}
+#cycle{font-size:13px;color:var(--mint);gap:6px;padding:6px 10px;border-radius:7px;background:#63dfbf10}
+#cycle svg{width:16px;height:16px}
+#cycle.warn{color:var(--coral)}
+.item{gap:8px;padding:clamp(11px,1.85svh,18px) clamp(13px,1.6vw,22px)}
+.item-icon{width:32px;height:32px}
+.item.broke .price{color:var(--coral)}
+.item .brief{display:none}
+#hint{line-height:1.4}
+#toast{font-size:13px;bottom:10px;white-space:nowrap;max-width:95vw}
+.shortcuts{display:grid;gap:5px;margin:12px 0}
+.shortcuts kbd{min-width:80px;text-align:center;display:inline-block;margin-right:8px}
+#squad,#choice{max-width:min(94vw,875px);padding:clamp(17px,2.35vw,30px)}
+#squad.readonly{max-width:min(94vw,625px)}
+#squad .dialog-actions .minor{padding-inline:16px}
+#squad .dialog-actions #replace:disabled{padding:0 6px;background:none;border:none;color:var(--soft);font-size:13px;font-weight:450}
+#checkTeam{margin-left:auto;background:#ffffff09;color:#d0d5df}
+.slots{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.slots button,.pickHero,.option{display:flex;border-radius:11px;background:#242a32;color:#d3d9e3;border:1px solid #383f4a;padding:13px;gap:9px;text-align:left;white-space:normal;min-width:0}
+.slots button>span{display:grid;gap:4px}
+.slots button{justify-content:flex-start}
+.slots .key{flex-shrink:0;display:grid;place-items:center;width:30px;height:32px;border-radius:8px;background:#ffffff0b;color:inherit;font-weight:650}
+.slots [aria-pressed=true],.slots button:not(:disabled):hover,.option[aria-pressed=true]{border-color:#b9ed87b5;background:#2c362c;color:var(--lime)}
+.slots small{font-size:12px;line-height:1.25;color:#bbc3cf}
+#editArea{display:grid;grid-template-columns:1fr 1.15fr;gap:22px;margin-top:20px;align-items:start}
+.readonly #editArea{grid-template-columns:1fr}
+#reserve{display:grid;grid-template-columns:repeat(2,1fr);gap:8px}
+.pickHero{flex-direction:column;align-items:flex-start;gap:6px;position:relative}
+.pickHero svg{color:var(--violet)}
+.pickHero small{font-size:12px}
+.pickHero em{position:absolute;right:9px;top:8px;font-style:normal;color:var(--soft);font-size:12px}
+.pickHero[aria-pressed=true]{background:#312d41;border-color:#bda1ff;color:#e0d6ff}
+#bio h3{display:flex;align-items:center;gap:8px;font-size:20px;letter-spacing:-.4px}
+#bio h3 svg{color:var(--violet)}
+#bio p{margin:10px 0}
+#bio .bio-stats{color:var(--mint);margin-top:5px;font-weight:600;font-size:13px}
+.tierlist{display:grid;gap:8px}
+.tierlist>div{display:grid;grid-template-columns:25px 57px 1fr;align-items:center;gap:5px;font-size:14px;line-height:1.3}
+.tierlist b{color:#cdbbff}
+.tierlist>div:last-child b{color:var(--gold)}
+#bio .perks{border-top:1px solid var(--line);margin-top:15px;padding-top:8px}
+#bio .perks p{margin:5px 0;font-size:13px;color:var(--soft)}
+#bio .perks b{color:#eee}
+.winline{display:flex;align-items:center;gap:5px;color:var(--mint);font-weight:600;margin-bottom:6px}
+#choice h2{font-size:25px;letter-spacing:-.55px}
+#choice p{margin:5px 0 16px}
+.option{flex-direction:column;align-items:flex-start;justify-content:flex-start;padding:15px;gap:8px}
+.option strong{font-size:16px;letter-spacing:-.2px;line-height:1.22}
+.option small{font-size:13px;line-height:1.42;color:#c3cbd6}
+.option svg{color:var(--lime)}
+#choice .sub{margin:18px 0 9px}
+#recipients button{display:grid;grid-template-columns:1fr auto;gap:6px}
+#recipients button:disabled{opacity:.68}
+#recipients button.on{border-color:#758967}
+#recipients .segs{grid-column:1/-1;--charge:var(--violet)}
+#recipients .segs i{height:5px}
+#recipients .hp{color:var(--mint);font-size:13px}
+#recipients .recipientNote{grid-column:1/-1;color:var(--soft)}
+#choice .dialog-actions{justify-content:space-between;align-items:center;border-top:1px solid var(--line);padding-top:16px}
+#choice .dialog-actions>div{display:grid;gap:4px}
+#choice .dialog-actions b{color:var(--gold)}
+#choice .dialog-actions .take{font-size:15px}
+dialog .close{flex-shrink:0}
+#report .label{display:flex;gap:6px;align-items:center}
+#report .label svg{color:var(--violet)}
+@media(max-width:980px) {
+ .wrap{width:95%}.status{gap:21px}.numbers{gap:22px}.action{gap:7px}
+ #go{min-width:132px}.primary,.take,#roster{font-size:15px;height:44px;padding-inline:13px}
+ .best{display:none!important}.uname{font-size:13px}.uname svg{width:15px}
+ .uname kbd{font-size:11px;padding:3px 4px}.utext{font-size:11px}.ult .uname,.ult .utext{gap:4px}
+ .team{padding:0 10px}.unit .health{font-size:14px}
+ #home .unit{padding:0 9px}#away .unit{padding-left:7px}
+ .stat{font-size:12px}.unit-top,.identity{gap:4px}.subline{gap:2px}
+ .identity strong{font-size:16px}
+ .item-head strong{font-size:16px}.item .desc{font-size:13px}
+ #clock{font-size:13px}
+}
+@media(max-width:810px){
+ :root{--layout:23% minmax(0,1fr) 8% minmax(0,1fr)}
+ .bank small,#help span,#clock svg,.uname kbd,.stat svg,.health small,.identity svg,.item kbd{display:none}
+ .bank{margin:0 2px 0 0;padding-right:10px}.tools{gap:5px}#help{width:40px;padding:0}
+ .status{gap:18px}.numbers{gap:17px}.numbers strong{font-size:19px}
+ #go{min-width:0}.primary,.take,#roster{font-size:14px;gap:6px}
+ #abilities{padding-right:6px}.slots button,.option{padding:10px}
+ .ult{padding-inline:8px}.ult .uname{gap:5px}.ult .utext{font-size:11.5px}
+ .team{gap:6px;font-size:14px}.team small{font-size:12px}
+ .cards,.slots{gap:8px}.item{padding:12px;gap:8px}.item-icon{width:27px;height:27px}
+ .item-icon svg{width:17px;height:17px}.item .desc{font-size:12px}
+ #editArea{gap:14px}.pickHero{padding:10px}
+ .fxtext,.stat{font-size:11px}.fxtext{gap:2px}.fxtext svg{width:11px}
+}
+@media(max-width:710px) {
+ #roster span{display:none}#roster{width:41px;padding:0}
+ .status{gap:15px}.numbers{gap:12px}.wave h2{font-size:24px}
+ .primary,.take{padding-inline:10px}
+ .ult .uname{font-size:12px}.ult .uname svg{width:14px}
+ .ult .utext{font-size:11px}.segs{gap:3px}
+ .stat{font-size:10.5px}
+ .footline .plain{display:none}
+ .item .desc .brief{display:inline}.item .desc .full{display:none}
+ .slots .key{width:22px;height:25px;font-size:12px}
+ .slots button{gap:5px}
+ .option strong,#recipients button b{font-size:14px}
+ #recipients .hp{font-size:12px}
+}
+@media(max-width:610px){
+ :root{--layout:32% minmax(0,1fr) 4% minmax(0,1fr);--pad:8px;--lane:clamp(80px,11.8svh,103px)}
+ .wrap{width:96%}header .wrap{height:55px}.brand{gap:7px}h1{font-size:17px}.mark{gap:2px}.mark i{width:5px}
+ .mark i:first-child{height:8px}.mark i:nth-child(2){height:12px}.mark i:last-child{height:16px}
+ .tools{gap:3px}.bank{font-size:14px;gap:3px;border:0;padding:0}
+ #help,#sound,#speed{height:38px;min-height:38px;min-width:33px;width:33px;padding:0;font-size:13px;background:transparent;border-color:transparent}
+ #speed svg{display:none}
+ header svg{width:17px;height:17px}
+ main.wrap{padding:15px 0 12px}
+ .status{display:grid;grid-template-columns:1fr auto;gap:12px 8px;margin-bottom:11px}
+ .numbers{gap:21px}.numbers strong{font-size:17px}.numbers div{gap:0}.numbers small{font-size:12px}
+ .action{grid-column:1/-1;margin:0}.action button{height:42px}
+ #go{flex:auto}#roster span{display:inline}#roster{width:auto;padding:0 11px}
+ .boardTop{height:38px}
+ #clock{display:none}
+ .team{padding:0 6px;font-size:13px}.team.right{grid-column:4}.team::before{display:none}
+ #aboutUlt{font-size:13px;gap:6px}#aboutUlt svg{width:14px}
+ #abilities{padding-right:3px}.ult{height:calc(100% - 10px);border-radius:9px;padding:0 6px;gap:6px}
+ .ult .uname{font-size:12px;justify-content:space-between}.uname svg{display:none}
+ .ult .utext{display:grid;grid-template-columns:1fr;gap:2px}.ult .utext em{font-size:12px}
+ .segs i{height:6px}
+ .unit{height:calc(100% - 10px);gap:5px}
+ #home .unit{padding:0 5px}#away .unit{padding-left:2px}
+ .unit-top{flex-wrap:wrap;gap:2px}.identity strong{font-size:13px}
+ .unit .health{font-size:13px}.identity{flex-shrink:0}.bar{height:9px;border-radius:3px}.gauge{margin-top:3px;height:2px}
+ .subline{height:13px}.stat{font-size:11px}
+ .unit .fxtext:not(:empty)+.stat{display:none}
+ .unit .subline:has(.fxtext:not(:empty)) .stat{display:none}
+ .unit .fxtext{gap:4px}
+ .unit .float,.unit .big{font-size:13px;padding:1px 3px}
+ .items-heading{margin:10px 0 7px}.items-heading h3{font-size:16px}.items-heading .row{gap:4px}
+ #cycle,#spent,.items-heading small{font-size:12px}#cycle{padding:5px 6px;gap:4px}
+ #cycle svg{width:14px;height:14px}
+ .cards,.slots{gap:6px}.item{min-height:112px;gap:6px;padding:9px 8px;border-radius:11px}
+ .item .item-head{flex-direction:column;align-items:flex-start;gap:6px}
+ .item-head strong{font-size:14px}.item .desc{font-size:11.5px;white-space:normal}
+ .item-foot{font-size:12px;min-height:17px;flex-wrap:wrap;gap:1px}.price{gap:3px}
+ .item-foot svg{width:13px;height:13px}.cd{font-size:11px}.cd svg{display:none}
+ .footline{font-size:12px;margin:11px 3px 0}
+ .footline .row{align-items:flex-start}
+ dialog,#squad,#choice{padding:15px;max-width:96vw;max-height:96svh}
+ dialog h2,#choice h2{font-size:21px}dialog .dialog-head{margin-bottom:11px}
+ .slots button{padding:8px 6px;flex-direction:column;align-items:flex-start;gap:4px}
+ .slots .key{display:none}.slots strong{font-size:13px}
+ .slots small{font-size:11px}.slots button>span{gap:3px}
+ #editArea{grid-template-columns:1fr;margin-top:12px;gap:13px}
+ #reserve{grid-template-columns:repeat(3,1fr);gap:5px}
+ .pickHero{padding:8px 5px;gap:3px;font-size:13px}
+ .pickHero svg{display:none}.pickHero small{font-size:11px}.pickHero em{font-size:10px;right:4px;top:7px}
+ #bio h3{font-size:17px}#bio p{font-size:13px;margin:7px 0}
+ .tierlist{gap:5px}.tierlist>div{font-size:13px;grid-template-columns:20px 46px 1fr}
+ #squad .dialog-actions{margin-top:14px}
+ #squad .dialog-actions button{font-size:13px;padding:0 10px}
+ #options{grid-template-columns:1fr}.option{display:grid;grid-template-columns:26px minmax(0,1fr);padding:9px;gap:3px 6px}
+ .option svg{grid-row:1/3;align-self:center}
+ .option small,#choice p{font-size:12px}
+ #choice p{margin-bottom:10px}
+ #choice .sub{margin:12px 0 7px}#choice .sub b{font-size:14px}#choice .sub small{font-size:11px;max-width:45%;text-align:right}
+ #recipients button{grid-template-columns:1fr;gap:5px;padding:8px}
+ #choice .dialog-actions{margin-top:12px;padding-top:11px}
+ #choice .take{width:100%}
+}
+@media(max-width:370px){
+ .bank .money svg{display:none}.tools{gap:0}.brand{gap:5px}h1{font-size:15px}
+ .wave h2{font-size:21px}.numbers{gap:14px}.action button{font-size:13px}
+ .action{gap:5px}#roster{padding:0 9px}
+ .ult .uname{font-size:11px}.ult .utext em{font-size:11px}
+ .unit-top{flex-direction:column!important;align-items:flex-start;gap:0}
+ #away .unit-top{align-items:flex-end}
+ .item{padding:8px 4px}.item-head strong{font-size:12px}.item .desc{font-size:11px}
+ .items-heading h3{font-size:14px}.items-heading small{font-size:11px}
+ .pickHero em{display:none}
+}
+@media(min-width:611px) and (max-height:680px){
+ :root{--lane:clamp(72px,13svh,89px)}
+ main.wrap{padding:10px 0}
+ header .wrap{height:48px}.status{min-height:40px;margin-bottom:10px}.wave h2{font-size:25px}
+ .numbers div{gap:0}.numbers strong{font-size:18px}
+ .primary,.take,#roster{height:41px}.boardTop{height:36px}.unit,.ult{height:calc(100% - 9px);gap:5px}
+ .bar{height:10px}.gauge{height:2px;margin-top:4px}.unit .stat{font-size:12px}.identity strong{font-size:15px}
+ .items-heading{margin:7px 0}.item{padding:9px 12px;gap:6px}
+ .item-icon{height:26px;width:26px;border-radius:7px}.item-icon svg{width:16px;height:16px}
+ .item-head strong{font-size:16px}.item .desc{font-size:13px}
+ .footline{margin:8px 0 0}
+}
+@media(min-width:540px) and (max-height:510px){
+ :root{--layout:24% minmax(0,1fr) 7% minmax(0,1fr);--pad:9px;--lane:clamp(53px,14svh,71px)}
+ .wrap{width:97%}header .wrap{height:36px}.brand{gap:7px}h1{font-size:16px}
+ main.wrap{padding:4px 0}
+ .iconBtn,.minor,#speed,#sound,#help{height:32px;min-height:32px}
+ .status{display:flex;min-height:34px;gap:17px;margin-bottom:5px}.wave h2{font-size:21px}
+ .numbers{gap:13px}.numbers div{gap:0}.numbers small{font-size:11px}.numbers strong{font-size:15px}
+ .action{margin-left:auto;gap:6px}.primary,.take,#roster,.action button{font-size:13px;height:34px;min-height:34px;gap:5px;padding:0 11px}
+ #roster,#go{min-width:0;width:auto}
+ .boardTop{height:26px}#clock{display:flex;font-size:12px}
+ .team,#aboutUlt{font-size:12px;min-height:0}.team small{font-size:11px}
+ .unit,.ult{height:calc(100% - 5px);gap:3px;border-radius:7px}
+ .ult .uname{font-size:12px;gap:5px;justify-content:flex-start}.ult .utext{display:flex;font-size:11px}
+ .ult .utext em{font-size:11px}.ult .uname kbd{display:none}
+ .ult .uname svg{width:14px;height:14px}.segs i{height:5px}
+ #home .unit{padding:0 7px}.identity strong,.unit .health{font-size:13px}
+ .health small{display:none}.stat{font-size:11px!important}.subline{height:11px}
+ .bar{height:7px;border-radius:2px}.gauge{margin-top:2px;height:2px}
+ .unit .float,.unit .big{font-size:13px}
+ .items-heading{margin:3px 0;height:20px}.items-heading h3{font-size:14px}
+ #cycle,#spent,.items-heading small{font-size:12px}#cycle{padding:2px 5px}
+ .item{padding:6px 8px;min-height:0;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:3px;align-items:center;border-radius:9px}
+ .item .item-head{flex-direction:row;align-items:center;gap:5px}
+ .item-icon{width:21px;height:21px;border-radius:6px}.item-icon svg{width:15px;height:15px}
+ .item .item-head strong{font-size:13px}.item .desc{font-size:11px;white-space:nowrap}
+ .item .desc .brief{display:inline}.item .desc .full,.footline,.item kbd,.cd svg{display:none}
+ .item-foot{grid-column:2;grid-row:1/3;align-items:flex-end;justify-content:center;flex-direction:column;gap:6px;font-size:12px}
+ .item-foot svg{width:13px;height:13px}.price{gap:3px}.cd{font-size:11px}
+ #callout{font-size:12px;top:1px;padding:4px 9px}
+ dialog,#choice,#squad{max-height:98svh;padding:12px 15px}
+ dialog h2,#choice h2{font-size:19px}
+ #choice .winline{margin-bottom:3px;font-size:13px}
+ #choice h2{display:none}#choice p{margin:3px 0 7px;font-size:12px}
+ #choice .sub{margin:7px 0}
+ #choice .sub b{font-size:13px}#choice .sub small{font-size:11px}
+ #options{grid-template-columns:repeat(3,minmax(0,1fr))}
+ #choice .option{display:flex;gap:4px;padding:8px}
+ #choice .option svg{display:none}#choice .option strong{font-size:14px}#choice .option small{font-size:11.5px;line-height:1.2}
+ #recipients button{padding:7px;gap:4px}
+ #choice .dialog-actions{margin-top:8px;padding-top:8px}
+ #choice .take{height:36px;font-size:14px;width:auto}
+ #choice .dialog-actions b{font-size:13px}#choice .dialog-actions small{font-size:11px}
+ #squad .dialog-head{margin-bottom:6px}#squad .close{height:28px;min-height:28px}
+ #editArea{grid-template-columns:.94fr 1.2fr;gap:15px;margin-top:10px}
+ #squad.readonly #editArea{grid-template-columns:1fr}
+ #reserve{grid-template-columns:repeat(2,1fr);gap:5px}.pickHero{padding:6px 8px;gap:3px;font-size:13px}
+ .pickHero small{font-size:11px}.pickHero em{right:6px;top:6px;font-size:11px}.pickHero svg{display:none}
+ #bio h3{font-size:15px}#bio p,#bio .bio-stats{font-size:12px;line-height:1.3;margin:4px 0}
+ .tierlist{gap:4px}.tierlist>div{font-size:12px;grid-template-columns:19px 43px 1fr}
+ #squad .dialog-actions{margin-top:9px}#squad .dialog-actions button{height:35px;font-size:13px}
+ #slots button{padding:6px;font-size:13px}#slots small{font-size:11px}
+ #report .primary{margin-top:9px;height:35px}#report dl>div{padding:5px 0;font-size:13px}
+ #report p{margin:4px 0}#report dl{margin-top:4px}#report .end-value{font-size:21px}
+}
+@media(min-width:540px) and (max-height:345px){
+ :root{--lane:49px}.items-heading{margin:1px 0}header .wrap{height:32px}
+ .status{margin-bottom:3px}.item{padding:4px 6px}
+ .boardTop{height:24px}.item .item-head strong{font-size:12px}
+}
+@media(min-width:981px) and (max-width:1120px){
+ .uname{font-size:14px}.ult .uname{gap:4px}.ult{padding-inline:10px}
+}
+@media(max-width:610px){
+ .ult .uname{justify-content:flex-start}.ult .uname span{display:none}
+ .slots .key{display:none}
+ .slots button>span:not(.key){width:100%}
+ #home .unit .fxtext svg{width:11px;height:11px}
+ .unit .stat{line-height:1.06}
+ .pickHero em{display:none}
+ .item .cd{font-size:10.8px}
+}
+@media(max-width:539px){
+ .unit-top{flex-wrap:nowrap;gap:2px}.unit .health{font-size:12px}
+ .unit .identity strong{font-size:12.5px}
+ .unit .fxtext{gap:1px}
+ #away .unit{line-height:1.15}
+}
+@media(max-width:370px){
+ .unit .unit-top{line-height:1.05}
+ .unit .identity strong,.health b{font-size:12px}
+ .unit .fxtext{font-size:10px}
+ .unit .fxtext svg{width:10px!important}
+ .unit{gap:3px}
+ #roster span{display:none}
+ .pickHero strong,.slots strong{font-size:12px}
+ .pickHero small,.slots small{font-size:10px}
+ .ult .utext,.ult .utext em{font-size:10.5px}
+}
+@media(max-width:539px) and (max-height:680px){
+ :root{--lane:clamp(78px,12.5svh,85px)}
+ header .wrap{height:42px}
+ main.wrap{padding-top:6px}
+ .status{gap:7px;margin-bottom:7px}
+ .action button,#go,#roster{height:38px}
+ .boardTop{height:32px}
+ .items-heading{margin:6px 0}
+ .item{min-height:98px;gap:4px;padding-top:6px;padding-bottom:6px}
+ .item .item-head{gap:3px}
+ .footline{margin-top:7px}
+}
+@media(min-width:540px) and (max-height:510px){
+ #go,#roster,.action .take{height:34px}
+ .unit,.unit .stat{line-height:1.04}
+ .unit .stat svg,.unit .fxtext svg{width:11px;height:11px}
+ .unit .subline,.unit .stat{height:12px}
+ .unit .fxtext{font-size:10.5px}
+ #aboutUlt{height:24px;padding:0}
+ .boardTop{height:26px}
+ .items-heading .row{gap:5px}
+ .unit .subline:has(.fxtext:not(:empty)) .stat{display:none}
+}
+@media(min-width:540px) and (max-width:610px) and (max-height:510px){
+ #roster span{display:none}
+ #home .unit,#away .unit{padding:0 4px;gap:2px}
+ #roster{padding-inline:6px}
+ .unit-top,.unit .unit-top .identity{flex-wrap:nowrap;align-items:center}
+ .unit .identity strong,.unit .health b{font-size:12px}
+ #away .unit-top{flex-direction:row-reverse}
+ .item .desc{font-size:10.5px}
+ #editArea{grid-template-columns:1fr 1.15fr}
+ .item .item-head strong{font-size:12px}
+ .item .item-head{gap:3px}
+ .item .item-icon{width:16px}
+ .items-heading .row{gap:4px}
+}
+@media(min-width:540px) and (max-height:345px){
+ .boardTop{height:22px}
+ .unit .stat{height:11px}
+ .bar{height:6px}
+ .unit,.ult{gap:2px}
+ .item .desc{font-size:10.5px}
+ .items-heading{height:20px}
+}
+@media(max-width:539px){
+ #aboutUlt{min-height:26px}
+ #checkTeam svg{display:none}
+ .winline{font-size:13px}
+ #checkTeam{padding:6px}
+ .unit-top{line-height:1.15!important}
+}
+@media(min-width:540px) and (max-height:345px){
+ #aboutUlt{height:20px}
+ .identity strong,.health b{line-height:1.16}
+}
+@media(prefers-reduced-motion:reduce){
+ *,*::before,*::after{transition:none!important;animation:none!important}
+ .float{display:none}
+}
+
+/* Город */
+:root{--surface:#1a1e25;--muted:#9daab9}
+[data-z="0"]{--zone:#78e1be}
+[data-z="1"]{--zone:#ffbf74}
+[data-z="2"]{--zone:#ff8c91}
+[data-r="0"]{--r:#d2dbe6}
+[data-r="1"]{--r:#8de194}
+[data-r="2"]{--r:#80bcff}
+[data-r="3"]{--r:#c693ff}
+[data-r="4"]{--r:#ffbb60}
+.bad,.warn{color:var(--coral)!important}
+.minor:disabled,.primary:disabled{opacity:.5}
+#town{padding:clamp(16px,3.8svh,48px) 0}
+#town h2{font-size:clamp(28px,3.7vw,37px);letter-spacing:-1.3px;line-height:1.04;font-weight:680}
+#town h3{font-size:21px;font-weight:630;letter-spacing:-.4px}
+.cityTitle{gap:26px}
+.records{display:flex;align-items:center;gap:22px;border-left:1px solid var(--line);padding-left:24px;color:var(--soft);font-size:14px;line-height:1.8}
+.records b{color:var(--txt);margin-left:5px}
+#store{height:44px;background:#232932;padding:0 12px 0 16px;font-size:15px;gap:10px}
+#store b{background:#ffffff0f;color:#cfd9e6;border-radius:6px;padding:4px 8px;font-size:13px}
+#town .labelLine{margin:clamp(19px,3.6svh,38px) 0 12px}
+#town .labelLine .plain{color:#c0c9d6;font-size:14px}
+#town .cards{gap:16px}
+#teamGrid article,.zoneCard{position:relative;overflow:hidden;background:var(--surface);border:1px solid #323944;border-radius:16px;min-width:0}
+#teamGrid article{padding:clamp(14px,2.1svh,22px) 19px 14px;display:flex;flex-direction:column;background:radial-gradient(ellipse at 9% 0%,color-mix(in srgb,var(--hero) 7%,transparent),transparent 70%),var(--surface)}
+.heroHeader{width:100%;text-align:left;gap:15px;justify-content:flex-start;padding:0}
+.badge{height:54px;width:50px;flex-shrink:0;display:grid;place-items:center;position:relative;color:var(--hero);isolation:isolate}
+.badge::before,.badge::after{content:'';position:absolute;inset:0;clip-path:polygon(50% 0%,100% 24%,100% 76%,50% 100%,0 76%,0 24%);z-index:-1;background:linear-gradient(130deg,var(--hero),color-mix(in srgb,var(--hero) 25%,#15191d))}
+.badge::after{inset:1.5px;background:linear-gradient(155deg,color-mix(in srgb,var(--hero) 31%,#14191e) 0%,color-mix(in srgb,var(--hero) 11%,#14191e) 60%)}
+.badge svg{height:26px;width:26px;stroke-width:2.1}
+.heroHeader>svg{margin-left:auto;color:var(--muted);height:16px}
+.heroHeader:hover .heroName b,.heroHeader:hover>svg{color:var(--hero)}
+.heroName{display:grid;gap:5px}
+.heroName b{font-size:20px;letter-spacing:-.4px}
+.heroName small{color:var(--hero);font-size:14px;font-weight:560}
+.cityStats,.cityStats span,.gearText,.gearLink small,.zoneMeta small{display:flex;align-items:center}
+.cityStats{gap:19px;color:#c8d0dc;margin:clamp(12px,1.9svh,18px) 0;font-size:14px;white-space:nowrap}
+.cityStats span{gap:5px}
+.cityStats svg{height:15px;width:15px;color:#96a4b8}
+.gearLink{display:grid;grid-template-columns:1fr auto;border-radius:0;width:100%;gap:8px;align-items:center;border-top:1px solid #ffffff15;padding:13px 0 1px;text-align:left;flex:1}
+.gearText{font-size:14px;font-weight:530;gap:8px;color:var(--r);grid-column:1;white-space:normal}
+.gearText svg{width:16px;height:16px}
+.gearText.empty{color:var(--soft)}
+.gearLink small{gap:9px;grid-row:1;grid-column:2}
+.gearLink small svg{width:17px}
+.gearLink:hover small{color:var(--lime)}
+.zoneCard{display:block;text-align:left;padding:0;transition:border-color .15s,background .15s,transform .15s;white-space:normal}
+.zoneCard[aria-pressed=true]{border-color:var(--zone);background:color-mix(in srgb,var(--zone) 6%,var(--surface));box-shadow:0 0 0 1px var(--zone)}
+.zoneCard:not([aria-pressed=true]):hover{border-color:color-mix(in srgb,var(--zone) 55%,#343944)}
+.view{display:block;height:clamp(80px,12.5svh,124px);position:relative;isolation:isolate;overflow:hidden}
+.view::after{content:'';position:absolute;inset:0;background:linear-gradient(77deg,#0e121bbe,transparent 58%),linear-gradient(0deg,#0d0e1599,transparent 60%);z-index:-1}
+.landscape{position:absolute;width:100%;height:100%;inset:0;z-index:-2;stroke:none}
+.zoneCard:not([aria-pressed=true]) .landscape{filter:saturate(.79) brightness(.93)}
+.zoneName{position:absolute;bottom:15px;left:19px;font-size:23px;font-weight:665;letter-spacing:-.45px;text-shadow:0 2px 6px #0006}
+.tick{display:grid;place-items:center;border-radius:50%;width:21px;height:21px;border:1.5px solid #d3ddedd4;background:#0d121966;flex-shrink:0}
+.view .tick{position:absolute;top:14px;left:18px}
+.tick svg{height:15px;width:15px;stroke-width:3;opacity:0}
+[aria-pressed=true] .tick{border-color:transparent;background:var(--zone,var(--lime));color:#13211b}
+[aria-pressed=true] .tick svg{opacity:1}
+.zoneMeta{display:grid;gap:10px;padding:clamp(13px,1.9svh,21px) 19px;color:#e1e6ee;font-weight:500;line-height:1.3;font-size:15px}
+.zoneMeta small{font-size:14px;gap:7px}
+.zoneMeta .money{font-weight:620}
+.launch{gap:14px;margin-top:clamp(19px,3.8svh,40px);padding-top:clamp(16px,3svh,35px);border-top:1px solid var(--line)}
+#riskSummary{display:flex;gap:14px;align-items:center}
+#riskSummary .riskIcon{color:var(--zone);display:grid;place-items:center;background:color-mix(in srgb,var(--zone) 9%,transparent);border-radius:11px;width:43px;height:43px;flex-shrink:0}
+.riskIcon svg{width:23px;height:23px}
+#riskSummary b{display:block;font-size:16px}
+#riskSummary b span{font-size:14px;font-weight:500;color:#bbc4d0}
+#riskSummary small{display:flex;margin-top:5px;font-size:14px;gap:5px}
+.brokenLink{color:var(--coral)}
+#launch{min-width:206px;height:52px;font-size:17px}
+#zoneInfo{padding:0 2px 0;color:var(--zone);font-size:12px;gap:5px;margin-bottom:3px}
+#zoneInfo svg{height:13px;width:13px}
+#hint .money{display:inline;white-space:nowrap}
+#hint .money svg{display:inline;height:13px;vertical-align:-2px}
+/* Склад, таблица шансов и вынос */
+.wide{max-width:min(94vw,740px);padding:24px}
+.wide .dialog-head{margin-bottom:15px}
+.wide .wallet{gap:7px}
+.wallet{color:var(--gold);font-size:15px}
+.wallet .close{margin-left:10px}
+#wearers svg{color:var(--violet)}
+#wearers button{gap:12px}
+#loadout{padding:14px 0 17px;border-bottom:1px solid var(--line)}
+#loadout .line{min-height:32px}
+#loadout .minor{min-height:31px;font-size:13px;border:none;background:#ffffff0d;gap:6px;padding:0 11px}
+#loadout .minor svg{height:15px;width:15px}
+.currentGear{display:flex;flex-wrap:wrap;gap:7px;margin-top:9px}
+.worn,.vacant{min-height:38px;display:flex;align-items:center;background:#14181e;border:1px solid #424856;border-radius:9px}
+.worn.replace{border-color:var(--lime)}
+.selectPiece{font-weight:550;font-size:14px;padding:0 0 0 9px;color:var(--r);min-height:36px}
+.selectPiece .token{width:18px;height:18px}
+.selectPiece .token svg{width:16px;height:16px}
+.remove{color:#b0bbca;width:36px;height:35px}
+.remove svg{height:16px;width:16px}
+.remove:hover{color:var(--coral)}
+.vacant{padding:0 22px;color:var(--muted);font-size:13px;border-style:dashed}
+.stockHead{margin:13px 0 10px;gap:10px}
+.stockHead h3,.wide .sub h3{font-size:16px;letter-spacing:-.18px;font-weight:620}
+select{font:inherit;padding:5px 9px;background:#2c333d;border:1px solid #414a55;border-radius:8px;font-size:13px;color:#dce1ec;cursor:pointer}
+.scrollList{overflow-y:auto;overscroll-behavior:contain;display:grid;gap:6px;max-height:min(37svh,385px);scrollbar-width:thin;align-content:start}
+.gearRow{display:flex;gap:14px;align-items:center;background:#222830;border:1px solid #343b46;border-radius:11px;padding:11px 14px}
+.gearRow .minor{font-size:13px;margin-left:auto}
+.lootText{display:grid;gap:3px;line-height:1.32}
+.lootText b{color:var(--r);font-size:15px}
+.lootText small{font-size:13px;font-weight:450;color:#c0c8d3}
+.lootText small:last-child{font-size:12px;color:#a8b4c5}
+.token{display:grid;place-items:center;width:34px;height:34px;border-radius:9px;flex-shrink:0;color:var(--r);background:color-mix(in srgb,var(--r) 10%,transparent)}
+.rarity{color:var(--r);font-weight:600}
+.emptyStock{padding:20px;border:1px dashed #46515e;border-radius:12px}
+#gearNote,#zoneNote{margin-right:auto;font-size:13px;color:var(--soft)}
+#gearNote{color:var(--mint)}
+#zoneTabs button{justify-content:center}
+#zoneTabs button[aria-pressed=true]{color:var(--zone);border-color:var(--zone);background:color-mix(in srgb,var(--zone) 9%,transparent)}
+#oddsTable{background:#16191f;border-radius:12px;padding:5px 14px}
+.chanceRow{display:grid;grid-template-columns:1.1fr repeat(5,1fr) 1.7fr;align-items:center;text-align:center;padding:9px 0;font-size:14px;border-bottom:1px solid #ffffff10}
+.chanceRow:first-child,.chanceRow:last-child{border:0}
+.chanceRow.here{background:#b4ff7717}
+.chanceRow [data-r]{color:var(--r)}
+.chanceRow b:first-child{text-align:left}
+.chanceRow b:last-child,.chanceRow svg{justify-self:end;text-align:right;color:var(--gold);font-weight:520}
+.chanceRow span:empty:not(.dot)::before{content:'—';color:#65717f}
+.dot{width:10px;height:10px;background:var(--r);border-radius:3px;display:block;justify-self:center}
+#legend,#legend small{display:flex;align-items:center;gap:6px}
+#legend{gap:12px;flex-wrap:wrap;margin-top:15px}
+#haul{margin-top:12px;max-height:min(45svh,400px)}
+#haul .gearRow{white-space:normal;text-align:left;justify-content:flex-start}
+#haul .gearRow[aria-pressed=true]{background:#293329;border-color:#94bd76}
+#haul .tick{border-radius:6px;margin-left:auto}
+#bill{display:grid;gap:6px;grid-template-columns:1fr 1fr auto;margin-top:14px;border-top:1px solid var(--line);padding-top:14px}
+#bill>div{display:grid;gap:4px}
+#bill b{font-size:18px;color:var(--gold)}
+#bill>div:first-child b{color:var(--mint)}
+#bill>div:nth-child(2) b{color:#dce2ed}
+#bill>small{grid-column:1/-1}
+.pickHead .row{gap:15px}
+#rollWallet{color:var(--soft);font-size:13px}
+#rollWallet .money{font-size:15px;margin-left:4px}
+#options .option{position:relative;border-color:color-mix(in srgb,var(--r) 25%,#272c34);background:linear-gradient(120deg,color-mix(in srgb,var(--r) 9%,transparent),transparent),#1d222b}
+#options .option:hover,#options .option[aria-pressed=true]{border-color:var(--r);background:color-mix(in srgb,var(--r) 15%,#20252f)}
+#options .grade{display:flex;gap:9px;align-items:center;font-size:13px}
+#options svg{color:var(--r)}
+#options .option>svg{position:absolute;top:13px;right:13px;display:none}
+#options .option[aria-pressed=true]>svg{display:block}
+#options .ownCount{color:#9eabba;font-size:12px;margin-top:auto;padding-top:4px}
+#choice .dialog-actions .minor{height:36px}
+#reportLoot p{font-size:14px;margin:12px 0 6px}
+.lootChips{display:flex;flex-wrap:wrap;gap:5px}
+.lootChips span{display:flex;align-items:center;color:var(--r);background:color-mix(in srgb,var(--r) 7%,transparent);font-size:12px;border-radius:7px;padding:6px 8px;gap:5px}
+.lootChips svg{width:13px;height:13px}
+
+
+/* Средние экраны */
+@media(max-width:980px){
+ #town .cards{gap:10px}
+ #teamGrid article{padding:14px}
+ .cityStats{gap:12px;font-size:13px}
+ .zoneMeta{padding:13px;font-size:14px}
+ .zoneName{left:13px;font-size:21px}
+ .view .tick{left:14px}
+ #riskSummary small{font-size:13px}
+ #launch{min-width:170px;height:48px;font-size:16px}
+ .heroHeader{gap:11px}
+ .badge{height:47px;width:43px}
+ .gearLink small{gap:5px}
+ .gearLink small svg{display:none}
+}
+@media(min-width:650px) and (max-width:825px){
+ .heroHeader{gap:9px}
+ .heroName b{font-size:17px}
+ .heroName small,.gearText,.zoneMeta,.zoneMeta small{font-size:12px}
+ #teamGrid article{padding:12px}
+ .badge{height:40px;width:37px}.badge svg{height:21px;width:21px}
+ .cityStats{gap:9px;font-size:12px}
+ .cityStats span{gap:3px}.cityStats svg{height:13px;width:13px}
+ .cityStats span:last-child{display:none}
+ .zoneMeta{min-height:91px}
+ .gearLink small{font-size:12px}
+ .gearText{gap:5px}
+ #riskSummary{gap:8px;flex-wrap:wrap}
+}
+@media(min-width:650px) and (min-height:511px) and (max-height:720px){
+ #town{padding:15px 0}
+ #town .labelLine{margin:12px 0 7px}
+ .launch{margin-top:15px;padding-top:13px}
+ #teamGrid article{padding-top:12px;padding-bottom:11px}
+ .cityStats{margin:11px 0}
+ .gearLink{padding-top:9px}
+ .view{height:78px}
+ .zoneMeta{padding-block:12px;gap:7px}
+}
+@media(max-width:730px){
+ .wide{padding:16px;max-width:96vw;max-height:96svh}
+ .wide .dialog-head{margin-bottom:12px}
+ #zoneTabs button{font-size:13px;align-items:center;text-align:center;padding:11px 3px}
+ #zoneNote{font-size:12px}
+ #oddsTable{padding:5px}
+ .chanceRow{font-size:12px;grid-template-columns:1.13fr repeat(5,1fr) 1.8fr;gap:1px}
+ #legend small{font-size:12px}
+ #bill small{font-size:12px}
+ .gearRow{padding:10px;gap:10px}
+ .gearRow .minor{font-size:12px;padding-inline:8px}
+ .lootText b{font-size:14px}.lootText small,.lootText small:last-child{font-size:12px}
+}
+@media(max-width:649px) and (min-height:511px), (max-width:539px){
+ #town{width:93%;padding:14px 0}
+ #town .cards{grid-template-columns:1fr;gap:7px}
+ #town h2{font-size:25px;letter-spacing:-.8px}
+ #town h3{font-size:17px}
+ .cityTitle{gap:12px}
+ .records{font-size:12px;display:grid;gap:3px;padding-left:12px;line-height:1.1}
+ #store{height:38px;min-height:34px;font-size:13px;gap:7px;padding:0 10px}
+ #town .labelLine{margin:14px 0 7px}
+ #town .labelLine .plain{font-size:12px}
+ #teamGrid article{display:grid;grid-template-columns:48% 52%;align-items:center;padding:11px;border-radius:12px}
+ .heroHeader{gap:9px}
+ .badge{height:38px;width:35px}
+ .badge svg{height:19px;width:19px}
+ .heroName{gap:3px}
+ .heroName b{font-size:15px}
+ .heroName small{font-size:12px}
+ .heroHeader>svg,.cityStats{display:none}
+ .gearLink{padding:4px 0 4px 12px;border-top:none;border-left:1px solid #ffffff19;gap:5px;min-height:36px}
+ .gearText{gap:5px;font-size:12px}
+ .gearText svg{width:14px}
+ .gearLink small{font-size:11px}
+ .zoneCard{border-radius:12px;display:grid;grid-template-columns:41% 59%;align-items:stretch}
+ .view{height:100%;min-height:73px}
+ .landscape{width:120%;left:-20%}
+ .view .tick{left:11px;top:10px;width:17px;height:17px}
+ .view .tick svg{width:12px}
+ .zoneName{font-size:16px;bottom:11px;left:11px}
+ .zoneMeta{gap:4px;font-size:13px;line-height:1.2;padding:10px 12px;align-content:center}
+ .zoneMeta small{font-size:12px;gap:5px}
+ .zoneMeta .money{gap:3px}
+ .zoneMeta svg{width:13px}
+ .launch{display:grid;margin-top:14px;padding-top:11px;gap:12px;justify-content:stretch}
+ #riskSummary{gap:10px;flex-wrap:wrap}
+ #riskSummary b{font-size:14px}
+ #riskSummary b span,#riskSummary small{font-size:12px}
+ #riskSummary small{margin-top:3px}
+ #riskSummary .riskIcon{display:none}
+ #launch{height:44px;width:100%}
+}
+@media(max-width:610px){
+ #wearers svg{display:none}
+ #wearers b{font-size:13px}
+ #wearers button{gap:4px}
+ #loadout{padding:9px 0 12px}
+ .stockHead h3,.wide .sub h3{font-size:14px}
+ #loadout .line small,#loadout .minor{font-size:12px}
+ select{font-size:12px;padding:5px}
+ #inventory .token{display:none}
+ .wide .dialog-actions{margin-top:12px}
+ .wide .dialog-actions button{height:39px}
+ #bill>div>b{font-size:16px}
+ #checkout .sub{gap:8px}
+ #checkout .sub small{font-size:11px}
+ #choice h2{display:none}
+ #choice #rollWallet{font-size:12px}
+ #choice .pickHead .row{width:100%;justify-content:space-between}
+ #reroll{font-size:13px;min-height:34px;gap:5px;padding-inline:8px}
+ #choice p{margin:7px 0 9px}
+ #choice .dialog-actions #oddsChoice{font-size:12px;padding-inline:8px}
+ #choice .dialog-actions #oddsChoice svg{display:none}
+ #risk{font-size:13px}
+ #forecast{font-size:11px}
+ #choice .dialog-actions{flex-wrap:nowrap}
+ #recipients button .recipientNote{font-size:10px}
+ #recipients .slots{gap:4px}
+ #recipients button b{font-size:13px}
+ #recipients button .hp{font-size:11px}
+ #choice .dialog-actions>div{min-width:0}
+ #choice .sub small{font-size:10px}
+ #options .grade{gap:6px;font-size:11px}
+ .chanceRow b:last-child{white-space:nowrap;letter-spacing:-.3px;font-size:11px}
+ .gearRow{gap:8px}
+ #haul .token{width:26px;height:26px}
+ #haul .token svg{width:16px}
+}
+@media(max-width:610px) and (min-height:511px),(max-width:539px){
+ #options .option{display:grid;grid-template-columns:minmax(0,1fr) auto;grid-template-rows:auto auto 1fr;padding:9px 11px;gap:4px 8px;align-items:center}
+ #options .option .grade{grid-column:1;grid-row:1}
+ #options .grade .token{width:14px;height:14px;background:none}
+ #options .grade svg{width:14px;height:14px}
+ #options .option .ownCount{grid-row:1;grid-column:2;font-size:11px;padding:0}
+ #options .option strong,#options .option>small:not(.ownCount){grid-column:1/-1}
+ #options .option>small:not(.ownCount){line-height:1.3}
+ #options .option>svg{display:none}
+ #options .option[aria-pressed=true]{box-shadow:inset 3px 0 var(--r)}
+ .wave h2{font-size:21px}
+ #zoneInfo{font-size:11px;margin:0}
+ .action .take{padding-inline:9px}
+}
+@media(max-width:365px){
+ #town .gearLink small{display:none}
+ #town .gearLink{padding-left:8px;grid-template-columns:1fr}
+ #town .heroHeader{gap:5px}
+ #town .heroName small{font-size:11px}
+ #town .badge{width:32px;height:35px}
+ .zoneName{font-size:15px}
+ .zoneMeta{padding:9px;font-size:12px}
+ .zoneMeta small{font-size:11px}
+ .wide,#choice{padding:12px}
+ #zoneTabs button{font-size:11px}
+ .chanceRow{font-size:11px}
+ #loadout .minor{padding:0 5px}
+ .selectPiece{font-size:12px}
+ #bill{grid-template-columns:1fr 1fr 1fr}
+ #bill small{font-size:11px}
+ #haul .token{display:none}
+ #riskSummary small{font-size:11px}
+ #options .option{padding:7px;gap:3px}
+ #choice p{font-size:11px}
+ #recipients button{padding:6px 4px}
+ #choice .sub b{font-size:12px}
+ #choice .dialog-actions{gap:6px}
+ #choice .dialog-actions #risk{font-size:12px}
+ #choice #forecast{font-size:10px}
+ #choice .dialog-actions #oddsChoice{padding:0 5px}
+}
+/* Горизонтальные телефоны */
+@media(min-width:540px) and (max-height:510px){
+ #town{display:grid;grid-template-columns:1fr 1fr;gap:6px 12px;width:97%;padding:5px 0}
+ .cityHead,.launch{grid-column:1/-1}
+ #town h2{font-size:19px;letter-spacing:-.4px}
+ #town h3{font-size:15px}
+ .cityTitle{gap:12px}
+ .records{font-size:11px;gap:12px;padding-left:12px}
+ #store{height:28px;min-height:28px;font-size:12px;gap:6px;padding:0 10px}
+ #store b{font-size:11px;padding:2px 6px}
+ #town .labelLine{margin:0 0 4px}
+ #town .labelLine .plain{font-size:11px;padding:3px}
+ #town .labelLine .plain svg{width:13px;height:13px}
+ #town .cards{grid-template-columns:1fr;gap:5px}
+ #town .cards>*{height:clamp(48px,calc((100svh - 182px)/3),79px);border-radius:10px}
+ #teamGrid article{display:grid;grid-template-columns:45% 55%;align-items:center;padding:5px 10px}
+ .heroHeader{gap:9px}
+ .heroName{gap:2px}
+ .heroName b{font-size:14px}
+ .heroName small{font-size:11px}
+ .badge{height:35px;width:32px}
+ .badge svg{width:18px;height:18px}
+ .heroHeader>svg,.cityStats{display:none}
+ .gearLink{padding:1px 0 1px 10px;border-top:none;border-left:1px solid #ffffff19;gap:3px;min-height:32px}
+ .gearText{gap:5px;font-size:12px}
+ .gearLink small{font-size:11px}
+ .gearLink:has(.gearText:nth-child(2)) .gearText:not(:first-child){display:none}
+ .zoneCard{display:grid;grid-template-columns:39% 61%;align-items:stretch}
+ .view{height:100%}
+ .view .tick{top:6px;left:8px;width:15px;height:15px}
+ .view .tick svg{width:11px;height:11px}
+ .zoneName{font-size:15px;bottom:7px;left:8px}
+ .zoneMeta{gap:3px;font-size:12px;line-height:1.13;padding:4px 10px;align-content:center;min-height:0}
+ .zoneMeta small{font-size:11px;gap:4px}
+ .zoneMeta svg{width:12px;height:12px}
+ .launch{gap:8px;margin-top:3px;padding-top:7px}
+ #riskSummary{gap:8px;flex-wrap:nowrap}
+ #riskSummary .riskIcon{height:33px;width:33px}
+ #riskSummary .riskIcon svg{width:18px;height:18px}
+ #riskSummary b{font-size:13px}
+ #riskSummary b span,#riskSummary small{font-size:11px}
+ #riskSummary small{margin-top:2px}
+ #riskSummary .brokenLink{font-size:11px;padding:3px}
+ #launch{font-size:14px;min-width:145px;height:37px}
+ #zoneInfo{font-size:10px;margin-bottom:1px}
+ #zoneInfo svg{height:10px}
+ .wave h2{font-size:19px}
+ #choice{padding:10px 12px}
+ #choice .pickHead .row{width:100%;justify-content:space-between}
+ #choice p{display:none}
+ #choice #rollWallet{font-size:12px}
+ #choice #rollWallet .money{font-size:13px}
+ #choice .pickHead{margin:0 0 5px}
+ #choice .winline{margin:0}
+ #reroll,#choice .dialog-actions .minor{font-size:12px;min-height:28px;height:28px;gap:5px;padding:0 9px}
+ #options .grade{gap:6px;font-size:11px}
+ #options .token{width:17px;height:17px;background:none}
+ #options .token svg{display:block;width:15px;height:15px}
+ #options .option>svg{top:6px;right:6px;width:15px;height:15px}
+ #options .ownCount{font-size:10px;padding-top:1px}
+ #options .option{gap:3px}
+ #recipients button{display:grid;align-items:center;grid-template-columns:1fr auto;gap:4px}
+ #recipients button b{font-size:13px}
+ #recipients button .recipientNote{font-size:11px}
+ #choice .dialog-actions{margin-top:6px;padding-top:6px}
+ #choice .dialog-actions b{font-size:12px}
+ #choice .dialog-actions small{font-size:11px}
+ .wide{padding:11px 15px;max-height:98svh;max-width:min(97vw,900px)}
+ .wide .dialog-head{margin-bottom:6px}
+ .wide .dialog-head .iconBtn{height:27px;min-height:27px}
+ .wide .dialog-actions{margin-top:6px}
+ .wide .dialog-actions button{height:32px;font-size:13px}
+ .wide p{font-size:12px;margin:6px 0}
+ #checkout .sub h3,.stockHead h3{font-size:14px}
+ #haul{margin-top:6px;max-height:calc(95svh - 213px)}
+ .gearRow{padding:6px 8px;gap:9px}
+ .gearRow .token{width:23px;height:23px}
+ .gearRow svg{width:16px;height:16px}
+ .lootText{gap:1px}
+ .lootText b{font-size:13px}
+ .lootText small,.lootText small:last-child{font-size:11px}
+ #bill{margin-top:6px;padding-top:5px;gap:4px;grid-template-columns:1fr 1fr 1.4fr 1fr;align-items:center}
+ #bill>div{gap:1px}#bill>div b{font-size:13px}
+ #bill small,#gearNote{font-size:11px}
+ #bill>small{grid-column:4;text-align:right}
+ #warehouse[open]{display:grid;grid-template-columns:37% minmax(0,1fr);align-content:start;column-gap:13px}
+ #warehouse .dialog-head{grid-column:1/-1}
+ #wearers{grid-template-columns:repeat(3,1fr);gap:4px;align-self:start}
+ #wearers button{padding:6px 4px;gap:3px;justify-content:center;text-align:center;align-items:center}
+ #wearers svg{display:none}
+ #wearers b{font-size:12px}
+ #wearers small{font-size:11px}
+ #loadout{padding:4px 0;border:none}
+ #loadout .line{flex-wrap:wrap}
+ #loadout .line small,#loadout .line .minor{font-size:11px}
+ #loadout .line .minor{padding:0 6px;min-height:27px}
+ .currentGear{margin-top:4px;gap:3px}
+ .selectPiece,.vacant,.remove,.worn{min-height:29px;font-size:12px}
+ .remove{height:29px;width:31px}
+ .stockHead{grid-column:2;grid-row:2;margin:0 0 6px;align-self:start}
+ .stockHead h3{font-size:12px}
+ select{font-size:11px}
+ #inventory{grid-column:2;grid-row:3;max-height:calc(96svh - 153px)}
+ #inventory .minor{font-size:11px;min-height:28px;padding:0 6px;gap:3px}
+ #warehouse .dialog-actions{grid-column:1/-1}
+ #zoneTabs button{font-size:12px;padding:6px}
+ .chanceRow{padding:4px 0;font-size:12px}
+ #legend{margin-top:7px}
+ #legend small{font-size:11px}
+}
+@media(min-width:540px) and (max-width:709px) and (max-height:510px){
+ .gearText{font-size:11px}
+ .heroName b{font-size:13px}
+ .heroName small{font-size:10px}
+ .heroHeader{gap:4px}
+ .badge{width:25px;height:29px}
+ #teamGrid article{padding-inline:6px}
+ .gearText svg,.gearLink small,.badge,.brokenLink svg{display:none}
+ .gearLink{grid-template-columns:1fr;padding-left:7px}
+ #teamGrid article{grid-template-columns:41% 59%}
+ .zoneMeta{font-size:11px;padding:4px 6px}
+ .zoneName{font-size:13px}
+ #inventory .token{display:none}
+ #riskSummary .riskIcon{display:none}
+ #go,#cash,#roster{padding-inline:7px}
+ #options .option strong{font-size:12px}
+ #options .option small{font-size:11px}
+}
+@media(min-width:540px) and (max-height:359px){
+ #town{gap:3px 10px}
+ #town .cards>*{height:46px}
+ #town .labelLine{margin:0 0 3px}
+ .launch{margin-top:2px;padding-top:4px}
+ #launch{height:33px}
+ .zoneMeta{gap:2px}
+ #town .zoneName{bottom:4px}
+ .status{gap:10px}
+ #zoneInfo{display:none}
+ #choice .winline{font-size:12px}
+ #choice #checkTeam{padding:4px 7px}
+ #options .ownCount,#forecast{display:none}
+ #choice #options .option{padding:6px}
+ #choice .sub{margin:4px 0}
+ #choice #recipients button{padding:6px;gap:3px}
+ #choice .dialog-actions{margin-top:5px;padding-top:4px}
+ #choice .dialog-actions #oddsChoice{min-height:23px;height:24px}
+ #choice{padding:7px 10px}
+ .unit .stat{height:auto}
+}
+.zoneCard{gap:0}
+#nextTier{color:var(--r);font-size:13px;font-weight:600;white-space:nowrap;margin-left:6px;display:inline-flex;align-items:center;gap:6px}
+#nextTier::before{content:'';display:block;width:7px;height:7px;background:var(--r);border-radius:2px}
+#bill>div b{font-size:16px}
+.wave{line-height:1}
+.wave h2{padding-bottom:2px}
+@media(max-width:730px){
+ #nextTier{font-size:11px;margin:0 0 0 4px;gap:3px}
+ #bill>div b{font-size:13px}
+ #bill small{font-size:11px}
+ #loadout .line{gap:6px}
+ #loadout .line>small{font-size:11px}
+}
+@media(max-width:539px){
+ #nextTier{display:flex;width:100%;margin:4px 0 0}
+ #choice .dialog-actions b{font-size:12px}
+ #risk{font-size:12px}
+ #bill>div b{font-size:12px}
+ #options .option[aria-pressed=true]>svg{top:26px;right:9px;width:15px;height:15px}
+ #options .option strong{padding-right:17px}
+}
+@media(min-width:540px) and (max-height:510px){
+ #bill>div b{font-size:13px}
+ #choice .dialog-actions b{font-size:12px}
+ .wave h2{padding-bottom:0}
+}
+@media(min-width:540px) and (max-height:359px){
+ #away .unit .stat{height:auto;line-height:1}
+}
+
+</style>
+</head>
+<body>
+<header>
+ <div class="wrap">
+  <div class="brand"><div class="mark" aria-hidden="true"><i></i><i></i><i></i></div><h1>Прототип 3</h1></div>
+  <div class="tools">
+   <div class="bank" title="Запас между забегами"><small>Запас</small><span class="money"><i data-icon="coin"></i><b id="bank">500</b></span></div>
+   <button id="speed" class="minor" aria-label="Скорость боя"><i data-icon="speed"></i><span>1×</span></button>
+   <button id="sound" class="iconBtn" aria-label="Включить звук"></button>
+   <button id="help" class="minor" aria-label="Правила"><i data-icon="help"></i><span>Правила</span></button>
+  </div>
+ </div>
+</header>
+<main id="town" class="wrap">
+ <div class="cityHead line">
+  <div class="row cityTitle"><h2>Город</h2><div class="records"><span>Забеги <b id="runs">0</b></span><span>Рекорд <b id="record">—</b></span></div></div>
+  <button id="store" class="minor"><i data-icon="box"></i>Склад <b id="stock"></b></button>
+ </div>
+ <section>
+  <div class="line labelLine"><h3>Отряд</h3><button class="plain" id="editTeam"><i data-icon="party"></i>Изменить состав</button></div>
+  <div id="teamGrid" class="cards"></div>
+ </section>
+ <section>
+  <div class="line labelLine"><h3>Зона забега</h3><button class="plain" id="showOdds"><i data-icon="chart"></i>Шансы и награды</button></div>
+  <div id="zones" class="cards"></div>
+ </section>
+ <div class="launch line">
+  <div id="riskSummary"></div>
+  <button id="launch" class="primary"><i data-icon="play"></i>Начать забег</button>
+ </div>
+</main>
+<dialog id="warehouse" class="wide" aria-labelledby="stockTitle">
+ <div class="dialog-head"><h2 id="stockTitle">Склад</h2><div class="row wallet"><i data-icon="coin"></i><b id="gearWallet"></b><button class="close iconBtn" aria-label="Закрыть" data-close><i data-icon="close"></i></button></div></div>
+ <div id="wearers" class="slots"></div>
+ <div id="loadout"></div>
+ <div class="line stockHead"><h3 id="stockHead"></h3><select id="sort" aria-label="Сортировка склада"><option value="recent">Сначала новые</option><option value="rare">По редкости</option><option value="effect">По эффекту</option><option value="fix">Сначала сломанные</option></select></div>
+ <div id="inventory" class="scrollList"></div>
+ <div class="dialog-actions"><span id="gearNote" role="status"></span><button id="fixAll" class="minor"></button><button class="primary" data-close>Готово</button></div>
+</dialog>
+<dialog id="prob" class="wide" aria-labelledby="chanceTitle">
+ <div class="dialog-head"><h2 id="chanceTitle">Шансы и награды</h2><button class="close iconBtn" aria-label="Закрыть" data-close><i data-icon="close"></i></button></div>
+ <div class="slots" id="zoneTabs"></div>
+ <p>Шанс для каждой из трёх карточек. Переброс сохраняет шансы текущей волны. Суммы указаны за одну победу.</p>
+ <div id="oddsTable"></div>
+ <div id="legend"></div>
+ <div class="dialog-actions"><small id="zoneNote"></small><button class="primary" data-close>Понятно</button></div>
+</dialog>
+<dialog id="checkout" class="wide" aria-labelledby="checkoutTitle">
+ <div class="dialog-head"><h2 id="checkoutTitle">Эвакуация</h2><button class="close iconBtn" aria-label="Назад" data-close><i data-icon="close"></i></button></div>
+ <p id="returnInfo"></p>
+ <div class="line sub"><h3>Что забрать на склад?</h3><small id="extra"></small></div>
+ <div id="haul" class="scrollList"></div>
+ <div id="bill"></div>
+ <div class="dialog-actions"><button class="minor" data-close>Назад</button><button class="primary" id="confirm"><i data-icon="exit"></i>Эвакуироваться</button></div>
+</dialog>
+<main id="battle" class="wrap" hidden>
+ <section class="status" aria-label="Забег">
+  <div class="wave"><button id="zoneInfo" class="plain"></button><h2>Волна <span id="wave">1</span></h2></div>
+  <div class="numbers">
+   <div><small>Добыча</small><strong id="loot">0</strong></div>
+   <div><small>За волну</small><strong id="reward">+100</strong></div>
+   <div class="best"><small>Рекорд</small><strong id="best">—</strong></div>
+  </div>
+  <div class="action">
+   <button id="roster" class="minor"><i data-icon="party"></i><span>Состав</span></button>
+   <button class="take" id="cash" hidden><i data-icon="exit"></i>Эвакуация</button>
+   <button class="primary" id="go" title="Пробел"></button>
+  </div>
+ </section>
+ <section id="arena" aria-label="Поле боя">
+  <div class="boardTop">
+   <button id="aboutUlt" class="ultHelp" aria-label="Как работают ульты"><i data-icon="layers"></i>Ульты<i data-icon="info"></i></button>
+   <div class="team">Герои <small id="aliveA"></small></div>
+   <div id="clock"><i data-icon="clock"></i><span>00:00</span></div>
+   <div class="team right">Враги <small id="aliveB"></small></div>
+  </div>
+  <div id="board">
+   <div id="abilities"></div>
+   <div id="home"></div>
+   <div id="join"><svg id="links" aria-hidden="true"></svg></div>
+   <div id="away"></div>
+  </div>
+  <div id="callout" role="status"></div>
+ </section>
+ <section aria-label="Расходники">
+  <div class="line items-heading">
+   <div class="row"><h3>Расходники</h3><button id="cycle" title="Переключить цель на следующего живого героя"><i data-icon="target"></i><span>Герой 1</span></button></div>
+   <div class="row"><small>Потрачено</small><span class="money" id="spent"><i data-icon="coin"></i><b>0</b></span></div>
+  </div>
+  <div class="cards" id="items"></div>
+ </section>
+ <div class="footline">
+  <div class="row"><i data-icon="info"></i><span id="hint"></span></div>
+  <button class="plain" id="keys"><i data-icon="keys"></i>Управление</button>
+ </div>
+</main>
+<dialog id="rules" aria-labelledby="rulesTitle">
+ <div class="dialog-head"><h2 id="rulesTitle">Правила</h2><button class="close iconBtn" aria-label="Закрыть" data-close><i data-icon="close"></i></button></div>
+ <ol>
+  <li><b>В городе</b> выбери трёх героев. Нажми на героя, чтобы увидеть его пассивку и ульту. На складе можно переставлять предметы, чинить их и навсегда открыть до трёх слотов на героя.</li>
+  <li><b>Выбранная зона</b> действует до конца забега. Поражение лишает тебя всей новой добычи. В безопасной зоне твои вещи целы, в средней нужен ремонт, в опасной теряешь всё надетое на троих участников. Остальной склад в безопасности.</li>
+  <li><b>Атаки автоматические.</b> Каждый бьёт противника напротив, затем самого раненого по очкам здоровья. Тонкая полоса отсчитывает время до удара. Базовый шанс крита — 10%, урон удваивается.</li>
+  <li><b>Ульты бесплатны.</b> Нажми кнопку слева, чтобы потратить высшую доступную ступень. Неполная часть следующей ступени сохранится. Заряд переносится между волнами. Перерыв между ультами одного героя — от 2,5 с.</li>
+  <li><b>Расходник получает выбранный герой.</b> Нажми на его здоровье или имя. Применение оплачивается из запаса и удваивает цену этого расходника до конца забега. Временные эффекты сбрасываются между боями.</li>
+  <li><b>За победу</b> выбери улучшение и героя. Пометка «В запасе» считает целые копии той же редкости, оставленные в городе. Слоты в бою не ограничены, бонусы складываются, защита применяется последовательно. Переброс стоит 25, затем 50, затем 100 и так далее до конца забега. Все герои, включая выбывших, восстанавливают 28% максимального здоровья между боями.</li>
+  <li><b>Эвакуация</b> доступна после выбора улучшения. Все вещи из города вернутся бесплатно. Первая новая вещь тоже бесплатна, следующие стоят 300, 600, 1 200 и далее. Можно платить из добычи и запаса. Невыбранные улучшения исчезнут. Число волн не ограничено.</li>
+ </ol>
+ <hr>
+ <h3>Управление</h3>
+ <div class="shortcuts">
+  <div><kbd>Пробел</kbd> Старт, пауза, продолжение</div>
+  <div><kbd>Q W E</kbd> Ульты сверху вниз</div>
+  <div><kbd>A S D</kbd> Выбрать героя для расходника</div>
+  <div><kbd>1 2 3</kbd> Лечение, криты, ускорение</div>
+ </div>
+ <p id="storeNote">Игра сохраняется в этом браузере. При смене вкладки бой приостанавливается.</p>
+ <details><summary>Сброс прототипа</summary><p>Удалить прогресс третьей версии, вернуть 500 монет и три стартовых предмета.</p><button class="minor danger" id="reset">Сбросить игру</button></details>
+ <div class="dialog-actions"><button class="primary" data-close>Понятно</button></div>
+</dialog>
+<dialog id="squad" aria-labelledby="squadTitle">
+ <div class="dialog-head"><h2 id="squadTitle">Состав отряда</h2><button class="close iconBtn" aria-label="Закрыть" data-close><i data-icon="close"></i></button></div>
+ <div class="slots" id="slots"></div>
+ <div id="editArea">
+   <div id="reserve"></div>
+   <div id="bio"></div>
+ </div>
+ <div class="dialog-actions"><button id="replace" class="minor"></button><button id="finishPick" class="primary" data-close>Готово</button></div>
+</dialog>
+<dialog id="choice" aria-labelledby="choiceTitle">
+ <div class="winline"><i data-icon="check"></i><span id="cleared"></span><button class="plain" id="checkTeam"><i data-icon="party"></i>Отряд</button></div>
+ <div class="line pickHead"><h2 id="choiceTitle">Выбери улучшение</h2><div class="row"><small class="wallet" id="rollWallet"></small><button class="minor" id="reroll"><i data-icon="retry"></i>Переброс <span class="money"><i data-icon="coin"></i><b></b></span></button></div></div>
+ <p>Выбери карточку, затем героя. После этого можно эвакуироваться.</p>
+ <div class="cards" id="options"></div>
+ <div class="line sub"><b id="assign">Кому дать улучшение?</b><small>Здоровье к следующей волне</small></div>
+ <div class="slots" id="recipients"></div>
+ <div class="dialog-actions"><div><b><span id="risk"></span> <span id="nextTier" title="Высшая редкость за следующую волну и шанс на каждой карточке"></span></b><small id="forecast"></small></div><button class="minor" id="oddsChoice"><i data-icon="chart"></i>Шансы</button></div>
+</dialog>
+<dialog id="report" aria-labelledby="endTitle">
+ <h2 id="endTitle"></h2>
+ <p id="reason"></p>
+ <div id="profit" class="end-value"></div>
+ <dl id="results"></dl>
+ <div id="reportLoot"></div><button class="primary" id="again"><i data-icon="city"></i>Вернуться в город</button>
+</dialog>
+<div id="toast" role="status" aria-live="polite"></div>
+<script>
+'use strict';
+// Прототип 3. Модель боя не зависит от интерфейса. Все интервалы в игровых секундах.
+const DT=1/60, BASE=500, defaultTeam=[1,2,3], LOCK=2.5;
+const HERO=[null,
+ {hp:880, dmg:38, delay:.8, caps:[5,10,15], glyph:'burst', type:'Серия ударов',
+  passive:'За свою обычную атаку получает 1 заряд, за критическую — 2. Каждая полная ступень ускоряет атаки на 10%.',
+  short:['3 удара','7 ударов','16 критов'], text:['3 дополнительных удара','7 дополнительных ударов','16 гарантированных критов']},
+ {hp:1250,dmg:57,delay:1.42,caps:[6,12,18],glyph:'shield',type:'Неуязвимость',
+  passive:'Каждый полученный удар даёт 1 заряд. За каждый потерянный процент здоровья урон растёт на 1%. При неуязвимости заряд не копится.',
+  short:['Себе · 3 с','Всем · 3 с','Всем · 6 с'],text:['Неуязвимость герою на 3 с','Неуязвимость отряду на 3 с','Неуязвимость отряду на 6 с']},
+ {hp:925,dmg:47,delay:1.1,caps:[11,22,33],glyph:'heart',type:'Лечение',
+  passive:'Лечит самого раненого на 30% нанесённого урона. Получает 1 заряд в секунду и ещё 1 за 50 ед. лишнего лечения от этой пассивки.',
+  short:['Одному 40%','Всем 50%','Вернуть всех'],text:['+40% самому раненому из живых','+50% здоровья живым героям','Воскрешение и полное лечение отряда']},
+ {hp:930,dmg:52,delay:1.15,caps:[24,48,72],glyph:'speed',type:'Ускорение',
+  passive:'Каждая обычная атака отряда, включая свою, даёт 1 заряд. Ускорение от расходника и ульты перемножается.',
+  short:['Себе ×2','Всем ×2','Всем ×3'],text:['Атаки героя ×2 на 3 с','Атаки отряда ×2 на 4 с','Атаки отряда ×3 на 5 с']},
+ {hp:830,dmg:48,delay:1,caps:[5,10,15],glyph:'rays',type:'Урон по всем',
+  passive:'За свою обычную атаку получает 1 заряд, за каждый крит отряда ещё 1. Каждая полная ступень даёт отряду +5 п. п. к шансу крита.',
+  short:['Всем ×1,5','Всем ×3,5','Всем ×9'],text:['150% урона каждому врагу','350% урона каждому врагу','900% урона каждому врагу']},
+ {hp:1020,dmg:65,delay:1.4,caps:[20,40,60],glyph:'bolt',type:'Криты отряда',
+  passive:'Получает 1 заряд в секунду и ещё 3 за каждую ступень ульты союзника. Ульта III даёт сразу 9 зарядов.',
+  short:['Криты · 2 с','Криты · 5 с','Криты · 8 с'],text:['Весь отряд критует 2 с','Весь отряд критует 5 с','Криты на 8 с с дополнительным множителем +1×']}
+];
+const ITEMS=[
+ {label:'Лечение',desc:'Вернуть 75% здоровья',brief:'+75% ОЗ',cost:20,cd:5,duration:0,glyph:'plus'},
+ {label:'Криты',desc:'Шанс крита 100% на 5 с',brief:'100% · 5 с',cost:25,cd:8,duration:5,glyph:'burst'},
+ {label:'Ускорение',desc:'Скорость атак ×3 на 4 с',brief:'Атаки ×3 · 4 с',cost:30,cd:8,duration:4,glyph:'speed'}
+];
+const rankText=['','I','II','III'];
+const tier=u=>HERO[u.id].caps.reduce((n,c)=>n+(u.energy+1e-7>=c),0);
+const nameOf=u=>'Герой '+u.id;
+function unit(id) {
+ const h=HERO[id];
+ return {id,hp:h.hp,max:h.hp,atk:h.dmg,delay:h.delay,energy:0,perks:[],lock:0,charge:0,
+  shield:0,crit:0,boost:0,fast:0,rapid:0,count:0,combo:0,casts:[0,0,0],total:0};
+}
+const recovery=.28;
+function roundFoes(w){
+ const cfg=[[545,55,1.35],[510,33,.93],[585,59,1.55]];
+ const hpScale=Math.pow(1.115,w-1),dmgScale=Math.pow(1.15,w-1)*Math.pow(1.065,Math.max(w-4,0));
+ return cfg.map((_,slot)=>{
+   const [hp,atk,delay]=cfg[(slot+w-1)%3],max=Math.round(hp*hpScale);
+   return {hp:max,max,atk:Math.round(atk*dmgScale),delay,charge:0};
+ });
+}
+function fresh(bank=BASE,team=defaultTeam,seed=(Math.random()*4294967296)>>>0){
+ return {bank,before:bank,spent:0,loot:0,wave:1,cleared:0,elapsed:0,totalTime:0,mode:'ready',selected:0,
+  heroes:team.map(unit),foes:roundFoes(1),draw:(seed^0xad12e75b)>>>0,roll:seed>>>0,
+  used:[0,0,0],cd:[0,0,0],choices:[],outcome:null,rolls:0,rollCost:0,fee:0,taken:[],brought:[],found:[]};
+}
+function random(s,key){
+ s[key]=(Math.imul(s[key],1664525)+1013904223)>>>0;return s[key]/4294967296;
+}
+function validTeam(ids){
+ return Array.isArray(ids)&&ids.length===3&&new Set(ids).size===3&&ids.every(i=>Number.isInteger(i)&&!!HERO[i]);
+}
+function swap(s,slot,id){
+ if(s.mode!=='city'||s.cleared||!Number.isInteger(id)||!HERO[id]||!s.heroes[slot])return false;
+ const old=s.heroes.findIndex(u=>u.id===id);
+ if(old===slot)return false;
+ if(old>=0)s.heroes[old]=s.heroes[slot];
+ s.heroes[slot]=unit(id);prepare(s);return true;
+}
+function living(team){return team.filter(u=>u.hp>0)}
+function findAlly(s,id){return s.heroes.find(u=>u.id===id&&u.hp>0)}
+function targetFor(team,slot){
+ if(team[slot].hp)return slot;
+ let idx=-1;
+ for(let i=0;i<team.length;i++)if(team[i].hp&&(idx<0||team[i].hp<team[idx].hp))idx=i;
+ return idx;
+}
+function wounded(s){
+ return living(s.heroes).sort((a,b)=>a.hp/a.max-b.hp/b.max)[0];
+}
+function charge(s,u,add,emit){
+ if(!u||!u.hp||add<=0||(u.id===2&&u.shield))return;
+ const prev=tier(u);
+ u.energy=Math.min(HERO[u.id].caps[2],u.energy+add*(1+scale(u,4)));
+ if(emit&&tier(u)>prev)emit('charged',{slot:s.heroes.indexOf(u),tier:tier(u)});
+}
+function power(u){
+ return Math.round(u.atk*(1+scale(u,0))*(u.id===2?2-u.hp/u.max:1));
+}
+function interval(u){
+ return u.delay/((1+scale(u,1)+(u.id===1 ? .10*tier(u) : 0)+u.combo*scale(u,12))*(u.fast?3:1)*(u.rapid?u.factor:1));
+}
+function chance(s,u) {
+ const ally=findAlly(s,5);
+ return u.crit?1:Math.min(1,.10+scale(u,3)+(ally?.hp?tier(ally)*.05:0));
+}
+function mult(u){return 2+stat(u,10)+(u.boost>0?1:0)}
+function heal(s,u,amt,emit,revive=false){
+ if(!u||(!revive&&!u.hp))return 0;
+ const actual=Math.min(u.max-u.hp,Math.round(amt));
+ u.hp+=actual;
+ if(emit&&actual)emit('heal',{target:s.heroes.indexOf(u),amount:actual});
+ return actual;
+}
+function price(s,i){return ITEMS[i].cost*2**s.used[i]}
+function canBuy(s,i,slot=s.selected){
+ const u=s.heroes[slot];
+ return s.mode==='fight'&&u&&u.hp>0&&ITEMS[i]&&s.cd[i]<=0&&s.bank>=price(s,i)&&
+       (i===0?u.hp<u.max:i===1?u.crit<ITEMS[i].duration-1e-5:u.fast===0);
+}
+function buy(s,i,slot=s.selected,emit){
+ if(!canBuy(s,i,slot))return false;
+ const u=s.heroes[slot],cost=price(s,i);
+ s.bank-=cost;s.spent+=cost;s.used[i]++;s.cd[i]=ITEMS[i].cd;
+ if(!i)heal(s,u,u.max*.75,emit);
+ if(i===1)u.crit=ITEMS[i].duration;
+ if(i===2)u.fast=ITEMS[i].duration;
+ if(emit)emit('use',{slot,id:i,cost});
+ return true;
+}
+function strike(s,i,target,ratio=1,force=false) {
+ const u=s.heroes[i],critical=force||random(s,'roll')<chance(s,u);
+ return {foes:false,i,target,crit:critical,amount:Math.round(power(u)*ratio*(critical?mult(u):1))};
+}
+function resolve(s,hits,emit){
+ // В одном такте все участники успевают ударить. Лечение не воскрешает выбывших.
+ for(const h of hits) {
+   const t=(h.foes?s.heroes:s.foes)[h.target];
+   if(!t.hp)continue;
+   if(h.foes){
+     if(t.shield>0){if(emit)emit('block',h);continue}
+     h.amount=Math.round(h.amount*t.perks.reduce((m,p)=>p.n===6?m*(1-amt(p)/100):m,1));
+   }
+   h.actual=Math.min(h.amount,t.hp);t.hp-=h.actual;
+   if(emit)emit('hit',h);
+ }
+ for(const h of hits){
+   if(!h.actual)continue;
+   if(h.foes){
+     const t=s.heroes[h.target];
+     if(t.id===2)charge(s,t,1,emit);
+     continue;
+   }
+   const u=s.heroes[h.i];u.total+=h.actual;
+   if(!u.hp)continue;
+   if(h.basic){
+     if(u.id===1)charge(s,u,h.crit?2:1,emit);
+     if(u.id===5)charge(s,u,1,emit);
+     charge(s,findAlly(s,4),1,emit);
+   }
+   if(h.crit){
+     charge(s,findAlly(s,5),1,emit);
+     if(stat(u,12))u.combo=Math.min(10,u.combo+1);
+     const t=wounded(s);
+     if(t&&stat(u,7))heal(s,t,t.max*scale(u,7));
+   }
+   if(stat(u,5))heal(s,u,h.actual*scale(u,5));
+   if(u.id===3){
+     const amount=Math.round(h.actual*.3),got=heal(s,wounded(s),amount);
+     charge(s,u,(amount-got)/50,emit);
+   }
+ }
+}
+function canCast(s,slot) {
+ const u=s.heroes[slot];
+ if(!u||s.mode!=='fight'||!u.hp||u.lock>0||!tier(u))return false;
+ if(u.id===3)return s.heroes.some(h=>h.hp<h.max&&(h.hp||tier(u)===3));
+ return true;
+}
+function cast(s,i,emit){
+ if(!canCast(s,i))return false;
+ const u=s.heroes[i],t=tier(u),h=HERO[u.id];
+ u.casts[t-1]++;
+ u.energy=Math.max(0,u.energy-h.caps[t-1]);u.lock=LOCK;
+ if(emit)emit('cast',{slot:i,tier:t,id:u.id});
+ const relay=stat(u,9);
+ for(const a of s.heroes)if(a!==u)charge(s,a,t*((a.id===6?3:0)+relay),emit);
+ heal(s,u,u.max*t*scale(u,11),emit);
+ const group=living(s.heroes);
+ if(u.id===1){
+   for(let j=0;j<[3,7,16][t-1];j++){
+     const target=targetFor(s.foes,i);if(target<0)break;
+     resolve(s,[strike(s,i,target,1,t===3)],emit);
+   }
+ }
+ if(u.id===2){
+   const dur=t===3?6:3;
+   for(const a of t===1?[u]:group)a.shield=dur;
+   u.lock=dur;
+ }
+ if(u.id===3){
+   if(t===1){const a=wounded(s);heal(s,a,a.max*.4,emit)}
+   if(t===2)for(const a of group)heal(s,a,a.max*.50,emit);
+   if(t===3)for(const a of s.heroes)heal(s,a,a.max,emit,true);
+ }
+ if(u.id===4){
+   const dur=[3,4,5][t-1];
+   for(const a of t===1?[u]:group){a.rapid=dur;a.factor=t===3?3:2}
+   u.lock=dur;
+ }
+ if(u.id===5){
+   resolve(s,s.foes.map((f,k)=>strike(s,i,k,[1.5,3.5,9][t-1])),emit);
+ }
+ if(u.id===6){
+   const dur=[2,5,8][t-1];
+   for(const a of group){a.crit=Math.max(a.crit,dur);a.boost=t===3?dur:0}
+   u.lock=Math.max(LOCK,dur);
+ }
+ conclude(s);return true;
+}
+function startCombat(s){
+ if(s.mode!=='ready')return false;
+ s.mode='fight';return true;
+}
+const down=t=>t<=DT+1e-8?0:t-DT;
+function step(s,emit){
+ if(s.mode!=='fight')return;
+ s.totalTime+=DT;s.elapsed+=DT;
+ const hits=[];
+ for(let side=0;side<2;side++){
+   const team=side?s.foes:s.heroes,targets=side?s.heroes:s.foes;
+   for(let i=0;i<3;i++){
+     const u=team[i];if(!u.hp)continue;
+     if(!side&&(u.id===3||u.id===6))charge(s,u,DT,emit);
+     u.charge+=DT/(side?u.delay:interval(u));
+     if(u.charge<1-1e-8)continue;
+     u.charge=Math.max(0,u.charge-1);
+     const target=targetFor(targets,i);
+     if(side)hits.push({foes:true,i,target,amount:u.atk});
+     else {
+       const h=strike(s,i,target);h.basic=true;hits.push(h);
+       if(++u.count%3===0&&stat(u,8))for(let j=0;j<3;j++){
+         if(j!==target&&targets[j].hp)hits.push({foes:false,i,target:j,amount:Math.round(h.amount*scale(u,8)),crit:false});
+       }
+     }
+   }
+ }
+ if(hits.length)resolve(s,hits,emit);
+ for(const u of s.heroes)for(const k of ['shield','boost','rapid','fast','crit','lock'])u[k]=down(u[k]);
+ for(let i=0;i<3;i++)s.cd[i]=down(s.cd[i]);
+ conclude(s);
+}
+
+
+// Предметы и город. n — эффект, r — редкость, uid сохраняется при переносе.
+const ZONES=['Безопасная','Средняя','Опасная'];
+const RARITY=['Обычное','Необычное','Редкое','Эпическое','Легендарное'];
+const FIX=[50,100,200,400,800], OPEN=[0,1000,3000];
+const BONUS=[
+ ['Урон +$%','Увеличивает базовый урон атак и атакующих ульт.','bolt',[16,25,40,60,85]],
+ ['Скорость +$%','К базовой частоте обычных атак.','speed',[14,22,35,50,75]],
+ ['Здоровье +$%','Растут максимум и текущее здоровье.','heart',[5,8,12,18,25]],
+ ['Шанс крита +$ п. п.','К шансу критического удара, вплоть до 100%.','burst',[10,15,22,32,45]],
+ ['Заряд +$%','Ускоряет накопление ульты из всех источников.','layers',[15,25,40,55,80]],
+ ['Вампиризм $%','Герой лечится на $% от нанесённого урона.','plus',[9,14,22,32,45]],
+ ['Защита $%','Снижает оставшийся входящий урон на $%.','shield',[10,16,24,32,42]],
+ ['Крит лечит · $%','Каждый крит лечит самого раненого на $% его максимума.','heart',[1.5,2.5,4,5.5,7]],
+ ['Третий удар · $%','Каждая третья атака задевает остальных врагов на $% урона.','rays',[24,40,65,90,130]],
+ ['Обмен · +$ зар.','За каждую потраченную ступень союзники получают по $ заряда.','layers',[.5,1,1.5,2,3]],
+ ['Сила крита +$×','Прибавка к множителю критического урона. Базовый множитель ×2.','burst',[.35,.55,.9,1.3,1.8]],
+ ['Ульта лечит · $%','При активации ульты герой вернёт $% здоровья за каждую ступень.','plus',[7,11,16,23,32]],
+ ['Разгон +$%','Каждый крит ускоряет атаки на $% до конца волны. До 10 раз.','speed',[3,5,8,11,15]]
+];
+const amt=p=>BONUS[p.n][3][p.r];
+const stat=(u,id)=>u.perks.reduce((n,p)=>n+(p.n===id?amt(p):0),0);
+const scale=(u,id)=>stat(u,id)/100;
+const maxHP=u=>Math.round(HERO[u.id].hp*(1+scale(u,2)));
+const rarityRows=[
+ [75,23,2,0,0],[45,40,15,0,0],[20,40,35,5,0],[0,25,45,30,0],
+ [0,10,40,45,5],[0,0,30,55,15],[0,0,15,55,30],[0,0,5,45,50]
+];
+// В следующих зонах доля каждого тира переходит на одну ступень выше.
+// Нулевые шансы на закрытые тиры сохраняются.
+function odds(w,z){
+ const row=rarityRows[Math.min(rarityRows.length-1,Math.floor((w-1)/3))],a=row.slice();
+ for(let i=0;i<4;i++)if(row[i+1]){
+   const k=Math.round(row[i]*[0,.13,.29][z]);a[i]-=k;a[i+1]+=k;
+ }
+ return a;
+}
+function reward(w,z=0){
+ const k=w-1;return 100+k*25+Math.round(k*k*[0,1.9,5.7][z]);
+}
+function rollDraft(s){
+ const a=odds(s.wave,s.town.zone),pool=BONUS.map((_,n)=>n);s.choices=[];
+ for(let i=0;i<3;i++){
+   const n=pool.splice(Math.floor(random(s,'draw')*pool.length),1)[0];
+   let x=Math.floor(random(s,'draw')*100),r=0;
+   while(x>=a[r])x-=a[r++];
+   s.choices.push({n,r});
+ }
+}
+const rerollPrice=s=>25*2**s.rolls;
+function reroll(s){
+ const price=rerollPrice(s);
+ if(s.mode!=='choice'||s.bank<price)return false;
+ s.rolls++;s.rollCost+=price;s.bank-=price;rollDraft(s);return true;
+}
+function initial(){
+ const town={zone:0,inventory:[0,6,4].map((n,i)=>({n,r:0,uid:i+1,owner:i+1})),
+    slots:[0,1,1,1,1,1,1],records:[0,0,0],serial:3,runs:0};
+ return city(BASE,defaultTeam,town);
+}
+function city(bank,team,town){
+ const s=fresh(bank,team);
+ s.town=town;s.mode='city';prepare(s);
+ return s;
+}
+const equipped=(s,id)=>s.town.inventory.filter(p=>p.owner===id&&!p.broken);
+const carried=s=>s.town.inventory.filter(p=>!p.broken&&s.heroes.some(u=>u.id===p.owner));
+const findPiece=(s,uid)=>s.town.inventory.find(p=>p.uid===uid);
+const repairs=list=>list.reduce((v,p)=>v+FIX[p.r],0);
+function prepare(s){
+ if(s.mode!=='city')return;
+ s.heroes=s.heroes.map(old=>{
+   const u=unit(old.id);u.perks=equipped(s,u.id);u.max=u.hp=maxHP(u);return u;
+ });
+}
+function unlock(s,id){
+ const n=s.town.slots[id],cost=OPEN[n];
+ if(s.mode!=='city'||!cost||s.bank<cost)return false;
+ s.bank-=cost;s.town.slots[id]++;return true;
+}
+function equip(s,uid,id,replaced=0){
+ const p=findPiece(s,uid);
+ if(s.mode!=='city'||!p||p.broken||p.owner===id)return false;
+ if(id!==0){
+   if(!s.heroes.some(u=>u.id===id))return false;
+   if(equipped(s,id).length>=s.town.slots[id]){
+     const q=findPiece(s,replaced);if(!q||q.owner!==id)return false;
+     q.owner=0;
+   }
+ }
+ p.owner=id;prepare(s);return true;
+}
+function repair(s,uid){
+ if(s.mode!=='city')return false;
+ const a=s.town.inventory.filter(p=>p.broken&&(!uid||p.uid===uid)),fee=repairs(a);
+ if(!a.length||s.bank<fee)return false;
+ s.bank-=fee;
+ for(const p of a){p.broken=false;p.owner=0}
+ return true;
+}
+function launch(s){
+ if(s.mode!=='city')return false;
+ prepare(s);s.before=s.bank;
+ s.brought=carried(s).map(p=>({...p}));
+ s.mode='ready';return startCombat(s);
+}
+function choose(s,index,slot){
+ const u=s.heroes[slot],opt=s.choices[index];
+ if(s.mode!=='choice'||!opt||!u)return false;
+ const p={...opt,uid:++s.town.serial,wearer:u.id,wave:s.wave};
+ s.found.push(p);u.perks.push(p);
+ s.choices=[];s.wave++;s.elapsed=0;s.mode='ready';s.cd=[0,0,0];
+ s.foes=roundFoes(s.wave);
+ for(const a of s.heroes){
+   const max=maxHP(a);
+   a.hp=Math.min(max,a.hp+(max-a.max)+Math.round(max*recovery));a.max=max;
+   for(const key of ['lock','shield','boost','crit','rapid','fast','charge','count','combo'])a[key]=0;
+ }
+ return true;
+}
+const feeFor=n=>n<=1?0:300*(2**(n-1)-1);
+function extract(s,ids){
+ if(s.mode!=='ready'||!s.cleared||!Array.isArray(ids)||new Set(ids).size!==ids.length)return false;
+ const taken=ids.map(uid=>s.found.find(p=>p.uid===uid)),fee=feeFor(ids.length);
+ if(taken.some(p=>!p)||fee>s.bank+s.loot)return false;
+ s.fee=fee;s.taken=taken;
+ for(const {n,r,uid} of taken)s.town.inventory.push({n,r,uid,owner:0});
+ s.bank+=s.loot-fee;
+ end(s,'extract');return true;
+}
+function end(s,result){
+ if(s.mode==='end')return;
+ s.outcome=result;s.mode='end';s.town.runs++;
+ if(result!=='loss')return;
+ const lost=new Set(s.brought.map(p=>p.uid));
+ if(s.town.zone===1){
+   for(const p of s.town.inventory)if(lost.has(p.uid)){p.owner=0;p.broken=true}
+ }
+ if(s.town.zone===2)s.town.inventory=s.town.inventory.filter(p=>!lost.has(p.uid));
+}
+function conclude(s){
+ if(s.mode!=='fight')return;
+ if(!living(s.heroes).length){end(s,'loss');return}
+ if(living(s.foes).length)return;
+ const t=s.town;
+ s.cleared=s.wave;t.records[t.zone]=Math.max(t.records[t.zone],s.wave);
+ s.loot+=reward(s.wave,t.zone);s.mode='choice';rollDraft(s);
+}
+
+const drawings={
+ box:'<path d="M3 9h18v11H3zM2 5h20v4H2zm7 8h6"/>',
+ city:'<path d="M2 11 12 3l10 8M5 10v11h14V10M10 21v-7h4v7"/>',
+ chart:'<path d="M4 20v-6m5 6V4m6 16V9m5 11V6"/>',
+ lock:'<rect x="4" y="10" width="16" height="11" rx="2"/><path d="M7 10V7a5 5 0 0 1 10 0v3m-5 5v2"/>',
+ swap:'<path d="M4 7h16l-4-4M20 17H4l4 4"/>',
+ down:'<path d="m8 5 7 7-7 7"/>',
+ add:'<path d="M12 5v14M5 12h14"/>',
+ fix:'<path d="m4 8 6-6 10 10-1 3-4-1-3-3-8 10-2-2 8-10-3-3z"/>',
+ bag:'<path d="M6 9h12l3 11H3zM8 9V7a4 4 0 0 1 8 0v2m-6 5h4"/>',
+ warn:'<path d="M11 4Q12 2 13 4l9 15q1 2-1 2H3q-2 0-1-2zM12 10v4m0 3h0"/>',
+ trophy:'<path d="M6 4h12v5a6 6 0 0 1-12 0zm0 2H2q0 7 5 7m11-7h4q0 7-5 7m-5 2v5m-4 0h8"/>'
+};
+
+const $=q=>document.querySelector(q);
+const all=q=>Array.from(document.querySelectorAll(q));
+const paths={...drawings,
+ party:'<circle cx="9" cy="8" r="3.5"/><path d="M2 19q0-5.5 7-5.5t7 5.5M16 5q6 3 0 6m2 3q4 1 4 5"/>',
+ target:'<circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="2"/><path d="M12 1v4m0 14v4M1 12h4m14 0h4"/>',
+ rays:'<path d="M12 3v18M4 7l16 10M4 17 20 7M8 5l4 4 4-4M8 19l4-4 4 4"/>',
+  coin:'<circle cx="12" cy="12" r="9.5"/><path d="m12 7 4 5-4 5-4-5z" fill="currentColor" stroke="none"/>',
+  help:'<circle cx="12" cy="12" r="9.5"/><path d="M9 9a3 3 0 1 1 4.3 2.7Q12 12 12 14m0 3h.01"/>',
+  info:'<circle cx="12" cy="12" r="9.5"/><path d="M12 11v5m0-9h.01"/>',
+  speed:'<path d="m5 5 7 7-7 7M13 5l7 7-7 7"/>',
+  play:'<path d="M6 4a1 1 0 0 1 1.6-.8l13 8a1 1 0 0 1 0 1.6l-13 8A1 1 0 0 1 6 20z" fill="currentColor" stroke="none"/>',
+  pause:'<path d="M8 5v14m8-14v14" stroke-width="4"/>',
+  clock:'<circle cx="12" cy="13" r="8"/><path d="M10 2h4m-2 0v3m6 2 2-2m-8 4v5l3 1"/>',
+  plus:'<path d="M9 3h6v6h6v6h-6v6H9v-6H3V9h6z" fill="currentColor" stroke-width="1"/>',
+  burst:'<path d="m14 2 1 6 6-1-4 5 5 4-7-.2-2 6-3-6-7 2 4-6-5-3 7-1z" fill="currentColor" stroke-width="1"/>',
+  close:'<path d="m6 6 12 12M18 6 6 18"/>',
+  volume:'<path d="M3 9h4l5-4v14l-5-4H3zm13-1a6 6 0 0 1 0 8m3-11a10 10 0 0 1 0 14"/>',
+  silent:'<path d="M3 9h4l5-4v14l-5-4H3zm13 1 5 5m0-5-5 5"/>',
+  exit:'<path d="M10 4H4v16h6m-1-8h12m-5-5 5 5-5 5"/>',
+  check:'<path d="m4 12 5 5 11-11"/>',
+  heart:'<path d="M12 20 4 12C-2 4 7 1 12 7 17 1 26 4 20 12z"/>',
+  layers:'<path d="M2 7 12 2l10 5-10 5zM2 12l10 5 10-5M2 17l10 5 10-5"/>',
+  shield:'<path d="m12 2 8 3v6q0 7-8 11-8-4-8-11V5z"/>',
+  bolt:'<path d="m14 2-11 12h8l-1 8 11-13h-8z"/>',
+  keys:'<rect x="2" y="5" width="20" height="14" rx="3"/><path d="M6 9h.2m3.8 0h.2m3.8 0h.2m3.8 0h.2M6 12h.2m3.8 0h.2m3.8 0h.2m3.8 0h.2M8 15h8"/>',
+  retry:'<path d="M4 5v6h6M4 11a8 8 0 1 1 2 7"/>'
+};
+function icon(id){return '<svg viewBox="0 0 24 24" aria-hidden="true">'+paths[id]+'</svg>'}
+all('[data-icon]').forEach(n=>n.outerHTML=icon(n.dataset.icon));
+const fmt=n=>n.toLocaleString('ru-RU').replaceAll('\u00a0','\u202f');
+const dec=(n,d=2)=>Number(n.toFixed(d)).toString().replace('.',',');
+const pct=n=>Math.round(n*100)+'%';
+const time=t=>[Math.floor(t/60),Math.floor(t%60)].map(n=>String(n).padStart(2,'0')).join(':');
+function set(el,txt){if(el.textContent!==String(txt))el.textContent=txt}
+function statList(data){return data.map(([a,b])=>'<div><dt>'+a+'</dt><dd>'+b+'</dd></div>').join('')}
+let toastId;
+function notice(txt){
+  set($('#toast'),txt);clearTimeout(toastId);
+  toastId=setTimeout(()=>set($('#toast'),''),2200)
+}
+let audio,previousTone=-1;
+function enableAudio(){
+  if(!sound)return;
+  try{
+    if(!audio)audio=new (window.AudioContext||window.webkitAudioContext)();
+    if(audio.state==='suspended')audio.resume().catch(()=>{});
+  }catch{sound=false}
+}
+function tone(freq,duration=.12,vol=.035,when=0,ratio=1){
+  if(!sound||!audio||audio.state!=='running')return;
+  const t=audio.currentTime+when,src=audio.createOscillator(),gain=audio.createGain();
+  src.type='sine';src.frequency.setValueAtTime(freq,t);src.frequency.exponentialRampToValueAtTime(freq*ratio,t+duration);
+  gain.gain.setValueAtTime(.0001,t);gain.gain.exponentialRampToValueAtTime(vol,t+.006);
+  gain.gain.exponentialRampToValueAtTime(.0001,t+duration);
+  src.connect(gain);gain.connect(audio.destination);src.start(t);src.stop(t+duration+.01);
+}
+function notes(seq){seq.forEach((v,i)=>tone(v,.32,.045,i*.08))}
+function showPrefs(){
+  set($('#speed span'),dec(speed)+'×');
+  $('#speed').setAttribute('aria-label','Скорость боя '+dec(speed)+'×. Изменить');
+  $('#sound').innerHTML=icon(sound?'volume':'silent');
+  $('#sound').title=sound?'Выключить звук':'Включить звук';
+  $('#sound').setAttribute('aria-label',$('#sound').title);
+  $('#sound').setAttribute('aria-pressed',String(sound));
+}
+
+const fileKey='auto3-prototype3-v1';
+const keys='QWE',targetKeys='ASD',reduced=matchMedia('(prefers-reduced-motion: reduce)');
+let s=initial(),speed=1,sound=false,paused=false,canSave=true,wasRunning=false;
+function loadState(){
+ try{
+  const data=JSON.parse(localStorage.getItem(fileKey));
+  if(!data||data.version!==1)return;
+  const x=data.state;
+  if(!['city','fight','choice','ready','end'].includes(x.mode)||!x.town||!validTeam(x.heroes.map(u=>u.id))||x.foes.length!==3||!Number.isSafeInteger(x.bank)||x.bank<0||!x.heroes[x.selected]||!x.town.inventory.every(p=>BONUS[p.n]&&RARITY[p.r]))return;
+  s=x;speed=[.5,1,2,4].includes(data.speed)?data.speed:1;sound=!!data.sound;
+  paused=s.mode==='fight';
+ }catch{canSave=false}
+}
+function save(){
+ if(!canSave)return;
+ try{localStorage.setItem(fileKey,JSON.stringify({version:1,state:s,sound,speed}))}
+ catch{canSave=false;notice('Прогресс сохранится только до закрытия страницы')}
+}
+function textAttr(node,name,val){if(node.getAttribute(name)!==String(val))node.setAttribute(name,val)}
+const timeLeft=t=>dec(Math.ceil(t*10)/10)+' с';
+const segments=()=>'<span class="segs">'+('<i><b></b></i>'.repeat(3))+'</span>';
+function fillSegments(nodes,u){
+ const caps=HERO[u.id].caps;
+ nodes.forEach((v,n)=>{
+   const prev=caps[n-1]||0;
+   const fill=Math.min(1,Math.max(0,(u.energy-prev)/(caps[n]-prev)));
+   v.firstElementChild.style.transform='scaleX('+fill+')';
+   v.classList.toggle('full',tier(u)>n);
+ });
+}
+const rows=[[],[]],ults=[],items=[],lines=[[],[]];
+for(let d=0;d<2;d++)for(let i=0;i<3;i++){
+ const node=document.createElement(d?'div':'button');
+ node.className='unit';
+ node.innerHTML='<span class="unit-top"><span class="identity"><strong></strong>'+(d?'':icon('target'))+'</span><span class="health"><b></b><small></small></span></span>'+
+ '<span><span class="bar" role="meter" aria-valuemin="0"><i class="ghost"></i><i class="actual"></i></span><span class="gauge"><i></i></span></span>'+
+ '<span class="subline"><span class="stat">'+icon('bolt')+'<span></span></span><span class="fxtext"></span></span>';
+ const get=q=>node.querySelector(q);
+ $(d?'#away':'#home').appendChild(node);
+ if(!d)node.onclick=()=>selectHero(i);
+ rows[d].push({node,name:get('strong'),hp:get('.health b'),limit:get('.health small'),stat:get('.stat span'),meter:get('.bar'),trail:get('.ghost'),fill:get('.actual'),gauge:get('.gauge i'),fx:get('.fxtext')});
+ const path=document.createElementNS('http://www.w3.org/2000/svg','path');
+ path.setAttribute('class','route');path.setAttribute('pathLength','100');
+ path.setAttribute('stroke',d?'var(--coral)':'var(--mint)');lines[d].push(path);
+}
+for(let i=0;i<3;i++){
+ const b=document.createElement('button');b.className='ult';b.setAttribute('aria-keyshortcuts',keys[i]);
+ b.innerHTML='<span class="uname"><span></span><b></b><kbd>'+keys[i]+'</kbd></span>'+segments()+'<span class="utext"><em></em><span></span></span>';
+ $('#abilities').appendChild(b);b.onclick=()=>activateUlt(i);
+ ults.push({node:b,glyph:b.querySelector('.uname span'),name:b.querySelector('.uname b'),stage:b.querySelector('em'),note:b.querySelector('.utext span'),segs:Array.from(b.querySelectorAll('.segs i'))});
+ const item=ITEMS[i],a=document.createElement('button');
+ a.className='item '+['heal','crit','fast'][i];a.setAttribute('aria-keyshortcuts',i+1);
+ a.innerHTML='<i class="coolfill"></i><span class="item-head"><span class="item-icon">'+icon(item.glyph)+'</span><strong>'+item.label+'</strong><kbd>'+(i+1)+'</kbd></span>'+
+  '<span class="desc"><span class="full">'+item.desc+'</span><span class="brief">'+item.brief+'</span></span>'+
+  '<span class="item-foot"><span class="price money">'+icon('coin')+'<b></b></span><span class="cd"></span></span>';
+ $('#items').appendChild(a);a.onclick=()=>activateItem(i);
+ items.push({node:a,price:a.querySelector('.price b'),cd:a.querySelector('.cd'),fill:a.querySelector('.coolfill')})
+}
+function drawLinks(){
+ const grid=$('#links'),w=grid.clientWidth,h=grid.clientHeight;
+ if(!w||!h)return;
+ grid.replaceChildren();
+ const teams=[s.heroes,s.foes],seen=new Set();
+ for(let side=0;side<2;side++)for(let i=0;i<3;i++){
+   const to=targetFor(teams[1-side],i);
+   if(to<0||!teams[side][i].hp)continue;
+   const a=(i+.5)*h/3,b=(to+.5)*h/3;
+   const path=lines[side][i];
+   path.classList.remove('ping');
+   const pts=['M',side?w-2:2,a,'C',w*.45,a,w*.55,b,side?2:w-2,b].join(' ');
+   const k=side?to+'-'+i:i+'-'+to;
+   if(!seen.has(k)){
+     const bg=document.createElementNS('http://www.w3.org/2000/svg','path');
+     bg.setAttribute('class','road');bg.setAttribute('d',pts);grid.appendChild(bg);seen.add(k)
+   }
+   path.setAttribute('d',pts);grid.appendChild(path);
+ }
+}
+new ResizeObserver(drawLinks).observe($('#join'));
+let graphKey='';
+function updateBoard(force=false){
+ set($('#clock span'),time(s.elapsed));
+ let signature='';
+ for(let d=0;d<2;d++){
+   const team=d?s.foes:s.heroes;
+   set($(d?'#aliveB':'#aliveA'),living(team).length+'/3');
+   team.forEach((u,i)=>{
+     signature+=u.hp?1:0;
+     const r=rows[d][i],n=d?'Враг '+(i+1):nameOf(u);
+     if(force){
+       set(r.name,n);textAttr(r.meter,'aria-label','Здоровье, '+n);
+       if(!d){
+         r.node.title=n+' ('+targetKeys[i]+'). Выбрать для расходников';
+         textAttr(r.node,'aria-label',n+', выбрать для расходников');
+         textAttr(r.node,'aria-keyshortcuts',targetKeys[i]);
+         textAttr(r.node,'aria-pressed',i===s.selected);
+       }
+     }
+     if(force||r.prev!==u.hp){
+       if(!d)r.node.disabled=!u.hp;
+       r.node.classList.toggle('dead',!u.hp);r.node.classList.toggle('low',u.hp/u.max<.28);
+       set(r.hp,u.hp?fmt(u.hp):'Выбыл');set(r.limit,u.hp?'/ '+fmt(u.max):'');
+       const w='scaleX('+u.hp/u.max+')';
+       r.fill.style.transform=w;r.trail.style.transform=w;
+       textAttr(r.meter,'aria-valuemax',u.max);textAttr(r.meter,'aria-valuenow',u.hp);r.prev=u.hp;
+     }
+     const delay=d?u.delay:interval(u),atk=d?u.atk:power(u)*(u.crit?mult(u):1);
+     if(force||delay!==r.lastDelay||atk!==r.lastAttack){
+       set(r.stat,fmt(atk)+' / '+dec(delay)+' с');r.lastDelay=delay;r.lastAttack=atk;
+     }
+     r.gauge.style.transform='scaleX('+(u.hp?u.charge:0)+')';
+     if(!d){
+       r.node.classList.toggle('immune',!!u.shield);
+       r.node.classList.toggle('rapid',!!(u.rapid||u.fast));r.node.classList.toggle('crit',!!u.crit);
+       const cues=[['shield',u.shield],['fast',Math.max(u.rapid,u.fast)],['crit',u.crit]];
+       const key=cues.map(pair=>Math.ceil(pair[1])).join('-')+'-'+u.perks.length+'-'+(u.hp>0);
+       if(key!==r.cue){
+         let fx='';
+         if(u.hp)for(const [kind,t] of cues)if(t)fx+='<i data-fx="'+kind+'">'+icon(kind==='shield'?kind:kind==='fast'?'speed':'burst')+Math.ceil(t)+'</i>';
+         if(!fx&&u.hp&&u.perks.length)fx=icon('layers')+u.perks.length;
+         r.fx.innerHTML=fx;r.cue=key;
+       }
+     }
+   });
+ }
+ if(force||graphKey!==signature){drawLinks();graphKey=signature}
+ s.heroes.forEach((u,i)=>{
+   const h=HERO[u.id],t=tier(u),v=ults[i],b=v.node,active=canCast(s,i);
+   if(force){
+     v.glyph.innerHTML=icon(h.glyph);set(v.name,u.id===2?'Защита':h.type);
+     b.title=nameOf(u)+' · '+h.passive+'\n'+h.text.map((line,j)=>rankText[j+1]+' · '+h.caps[j]+' зар. — '+line).join('\n');
+   }
+   const stage=t?rankText[t]+' · '+h.short[t-1]:h.short[0];
+   b.disabled=!active||paused;
+   textAttr(b,'data-tier',t);
+   textAttr(b,'aria-label',keys[i]+', '+nameOf(u)+', '+h.type+' '+(t?h.text[t-1]:'пока недоступно'));
+   b.classList.toggle('loaded',t>0&&!!u.hp);b.classList.toggle('out',!u.hp);
+   set(v.stage,!u.hp?'Выбыл':u.lock>0?'Откат '+timeLeft(u.lock):stage);
+   set(v.note,!u.hp?'':t===3?'МАКС':Math.floor(u.energy+1e-7)+'/'+h.caps[t]);
+   if(t&&u.id===3&&u.hp&&u.lock<=0&&s.mode==='fight'&&!active)set(v.stage,'Все здоровы');
+   if(force||u.energy!==v.last){fillSegments(v.segs,u);v.last=u.energy}
+ });
+ const target=s.heroes[s.selected];
+ $('#cycle').classList.toggle('warn',!target.hp);set($('#cycle span'),target.hp?nameOf(target):'Выбери героя');
+ items.forEach((v,i)=>{
+   const b=v.node,item=ITEMS[i],cd=s.cd[i],p=price(s,i);
+   const active=s.mode==='fight'&&!paused&&canBuy(s,i);
+   const timer=i===1?target.crit:i===2?target.fast:0;
+   const running=timer>0 && target.hp>0;
+   const broke=s.bank<p;
+   b.disabled=!active;b.classList.toggle('inactive',s.mode==='fight'&&!active&&!running);
+   b.classList.toggle('broke',broke);b.classList.toggle('running',running);
+   const clock=cd||(!broke&&target.hp&&(s.mode!=='fight'||i||target.hp<target.max));
+   const text=running?'Ещё '+timeLeft(timer):cd?timeLeft(cd):broke?'Нет монет':!target.hp?'Нет цели':!clock?'Полное ОЗ':item.cd+' с';
+   if(v.label!==text){
+     v.cd.innerHTML=(!running&&clock?icon('clock'):'')+text;v.label=text;
+   }
+   set(v.price,fmt(p));
+   if(force||p!==v.cost){
+     b.title=nameOf(target)+'. '+item.desc+'. Перезарядка '+item.cd+' с. Следующая цена — '+fmt(p*2);
+     textAttr(b,'aria-label',item.label+', '+nameOf(target)+', '+p+' монет');v.cost=p;
+   }
+   v.fill.style.transform='scaleX('+(running?Math.min(1,timer/item.duration):cd/item.cd)+')';
+ });
+}
+function refresh(){
+ const fighting=s.mode==='fight',town=s.mode==='city',z=s.town.zone;
+ set($('#bank'),fmt(s.bank));showPrefs();
+ $('#speed').hidden=town;
+ $('#town').hidden=!town;$('#battle').hidden=town;
+ if(town){renderTown();return}
+ const best=s.town.records[z];
+ $('#zoneInfo').dataset.z=z;$('#zoneInfo').innerHTML=ZONES[z]+icon('chart');
+ set($('#spent b'),fmt(s.spent));
+ set($('#wave'),s.wave);set($('#loot'),fmt(s.loot));set($('#reward'),'+'+fmt(reward(s.wave,z)));set($('#best'),best?fmt(best):'—');
+ $('#cash').hidden=s.mode!=='ready'||!s.cleared;
+ $('#cash').title='Выбрать предметы для выноса';
+ $('#go').disabled=!fighting&&s.mode!=='ready';
+ $('#go').classList.toggle('live',fighting&&!paused);
+ $('#go').innerHTML=fighting&&!paused?icon('pause')+'Пауза':icon('play')+(fighting?'Продолжить':'Начать бой');
+ set($('#roster span'),'Отряд');$('#roster').title='Герои и улучшения';
+ const info=paused?'Бой на паузе. Нажми «Продолжить» или пробел.':'Нажми на героя для выбора цели. Ульты слева бесплатны. Цена расходника удваивается после применения.';
+ $('#hint').innerHTML=fighting?info:atStake(s.brought,z)+' · Находки под риском <b>'+s.found.length+'</b>';
+ updateBoard(true);
+}
+function selectHero(i){
+ if(!s.heroes[i]?.hp)return;
+ s.selected=i;updateBoard(true);save();
+}
+function cycle(){
+ for(let n=1;n<4;n++){const i=(s.selected+n)%3;if(s.heroes[i].hp){selectHero(i);return}}
+}
+let callTimer;
+function callout(text,high=false){
+ const el=$('#callout');
+ el.classList.toggle('high',high);set(el,text);
+ clearTimeout(callTimer);callTimer=setTimeout(()=>set(el,''),high?1180:860);
+}
+function pulse(node,intensity=1.6){
+ if(!reduced.matches)node.animate([{filter:'brightness('+intensity+')'},{filter:'brightness(1)'}],{duration:420});
+}
+const damageBatch=new Map();
+function feedback(kind,h){
+ if(kind==='charged'){
+   const v=ults[h.slot];
+   pulse(v.node,h.tier===3?2.3:1.75);
+   tone([0,415,554,830][h.tier],.22,.026);
+   return;
+ }
+ if(kind==='cast'){
+   const u=s.heroes[h.slot];
+   callout(nameOf(u)+' · '+rankText[h.tier]+' · '+HERO[u.id].short[h.tier-1],h.tier===3);
+   notes([[440,554],[440,554,740],[392,494,587,784,988]][h.tier-1]);
+   pulse(ults[h.slot].node,2.1);
+   if(h.tier===3&&!reduced.matches)$('#arena').animate([{boxShadow:'inset 0 0 60px #ffcf7455'},{boxShadow:'inset 0 0 0 #ffcf7400'}],{duration:700});
+   return;
+ }
+ if(kind==='use'){
+   const label=ITEMS[h.id].label;
+   callout(nameOf(s.heroes[h.slot])+' · '+label+' · −'+fmt(h.cost));
+   notes([[440,554,660],[392,588,784],[330,494,660]][h.id]);
+   set($('#bank'),fmt(s.bank));set($('#spent b'),fmt(s.spent));pulse(items[h.id].node);return;
+ }
+ if(reduced.matches)return;
+ const d=h.foes||kind==='heal'?0:1,k=kind+'-'+d+'-'+h.target;
+ const existing=damageBatch.get(k);
+ if(existing){existing.amount+=h.actual||h.amount;existing.crit||=h.crit;return}
+ damageBatch.set(k,{...h,d,kind,amount:h.actual||h.amount});
+}
+function flush(){
+ damageBatch.forEach(h=>{
+   const el=rows[h.d][h.target];
+   const green=h.kind==='heal',blocked=h.kind==='block';
+   if(!green){
+     const path=lines[1-h.d][h.i];
+     path.classList.remove('ping');path.getBoundingClientRect();path.classList.add('ping');
+     if(sound&&audio&&audio.currentTime-previousTone>.08){
+       previousTone=audio.currentTime;tone(h.crit?460:h.foes?170:270,.068,.022,0,.32)
+     }
+   }
+   const f=document.createElement('span');
+   f.setAttribute('aria-hidden','true');f.className='float'+(green?' good':blocked?' blocked':h.crit?' big':'');
+   f.textContent=blocked?'Блок':(green?'+':'−')+fmt(h.amount)+(h.crit?'!':'');
+   f.style.setProperty('--dx',(h.d?1:-1)*(10+Math.random()*34)+'px');
+   el.node.appendChild(f);setTimeout(()=>f.remove(),780);
+   pulse(el.fill,h.crit||green?2.5:1.55);
+   if(h.crit)el.meter.animate([{transform:'translateX(0)'},{transform:'translateX(4px)'},{transform:'translateX(-2px)'},{transform:'translateX(0)'}],{duration:180});
+ });
+ damageBatch.clear();
+}
+function activateUlt(i){
+ if(paused||$('dialog[open]')||s.mode!=='fight'||!canCast(s,i))return;
+ enableAudio();
+ if(cast(s,i,feedback)){
+   flush();if(s.mode!=='fight')onFinished();else {updateBoard();save()}
+ }
+}
+function activateItem(i){
+ if(paused||$('dialog[open]')||s.mode!=='fight')return;
+ enableAudio();
+ if(buy(s,i,s.selected,feedback)){flush();updateBoard();save()}
+}
+function canEdit(){return s.mode==='city'}
+let slot=0,preview=1;
+function roster(){
+ const editing=canEdit(),h=HERO[preview],u=s.heroes.find(a=>a.id===preview);
+ $('#squad').classList.toggle('readonly',!editing);
+ set($('#squadTitle'),editing?'Состав отряда':'Герои и улучшения');
+ $('#slots').replaceChildren();$('#reserve').replaceChildren();
+ $('#reserve').hidden=!editing;
+ s.heroes.forEach((a,i)=>{
+   const b=document.createElement('button');
+   textAttr(b,'aria-pressed',slot===i);
+   b.innerHTML='<span class="key">'+keys[i]+'</span><span><strong>'+nameOf(a)+'</strong><small>'+HERO[a.id].type+'</small></span>';
+   b.onclick=()=>{slot=i;preview=a.id;roster();$('#slots').children[i].focus({preventScroll:true})};
+   $('#slots').appendChild(b)
+ });
+ if(editing)for(let id=1;id<HERO.length;id++){
+   const x=HERO[id],b=document.createElement('button'),inParty=s.heroes.findIndex(a=>a.id===id);
+   b.className='pickHero';textAttr(b,'aria-pressed',id===preview);
+   b.innerHTML=icon(x.glyph)+'<strong>Герой '+id+'</strong><small>'+x.type+'</small>'+(inParty>=0?'<em>'+keys[inParty]+'</em>':'');
+   b.onclick=()=>{preview=id;roster();$('#reserve').children[id-1].focus({preventScroll:true})};
+   $('#reserve').appendChild(b);
+ }
+ const unitStats=u||unit(preview);
+ if(!u){unitStats.perks=equipped(s,preview);unitStats.max=unitStats.hp=maxHP(unitStats)}
+ const buffs=unitStats.perks.length?'<div class="perks">'+unitStats.perks.map(p=>'<p data-r="'+p.r+'"><b style="color:var(--r)">'+titleOf(p)+'</b> · '+describe(p)+' <small>'+(p.wave?'Волна '+p.wave:'Из города')+'</small></p>').join('')+'</div>':'';
+ $('#bio').innerHTML='<h3>'+icon(h.glyph)+'Герой '+preview+' · '+h.type+'</h3>'+
+ '<p class="bio-stats">'+fmt(unitStats.max)+' ОЗ · урон '+power(unitStats)+' / '+dec(interval(unitStats))+' с · крит '+pct(chance(s,unitStats))+'</p>'+
+ '<p>'+h.passive+'</p><div class="tierlist">'+h.text.map((line,j)=>'<div><b>'+rankText[j+1]+'</b><small>'+h.caps[j]+' зар.</small><span>'+line+'</span></div>').join('')+'</div>'+buffs;
+ $('#replace').hidden=!editing;
+ const same=s.heroes[slot].id===preview;
+ $('#replace').disabled=same;
+ $('#replace').className=same?'minor':'primary';
+ $('#finishPick').className=same||!editing?'primary':'minor';
+ set($('#finishPick'),same||!editing?'Готово':'Закрыть');
+ set($('#replace'),same?'Выбери место и героя':u?'Поменять местами':'Заменить героя '+s.heroes[slot].id+' на '+preview);
+}
+function openRoster(i){
+ slot=Number.isInteger(i)?i:s.selected;preview=s.heroes[slot].id;roster();openInfo($('#squad'));
+}
+$('#replace').onclick=()=>{
+ if(!swap(s,slot,preview))return;
+ s.selected=slot;roster();refresh();save();
+};
+
+
+// Обложки зон внутри кнопок. Дальние и ближние планы имеют разный силуэт.
+function panorama(z){
+ const themes=[
+ ['#26484b','#649a88','#f2f7b7','#406e64','#244f4d','#163e3c','#0e2527'],
+ ['#6c4640','#ed9c58','#ffedaa','#b45f3d','#8b4937','#5c3430','#301f23'],
+ ['#512942','#eb5962','#ffb49a','#ad4051','#792d42','#48273c','#251c2b']];
+ const [top,horizon,sun,far,mid,near,ink]=themes[z];
+ const id='land'+z;
+ const sky='<defs><linearGradient id="'+id+'" x2="0" y2="1"><stop stop-color="'+top+'"/><stop offset="1" stop-color="'+horizon+'"/></linearGradient></defs><rect width="440" height="122" fill="url(#'+id+')"/>';
+ const x=[275,305,282][z],y=[54,50,48][z],r=[26,34,32][z];
+ const globe=[1.6,1.26,1].map((k,i)=>'<circle cx="'+x+'" cy="'+y+'" r="'+k*r+'" fill="'+sun+'" opacity="'+[.06,.12,.93][i]+'"/>').join('');
+ const poly=(d,c,o=1)=>'<path d="M0 120 '+d+' V125 H0Z" fill="'+c+'" opacity="'+o+'"/>';
+ const shards=(d,c,o)=>'<path d="'+d+'" fill="'+c+'" opacity="'+o+'"/>';
+ const clouds=shards('M53 28h80l21 3H73zm150 9 44-1 67 3H172zm45 16 31-2 68 2-36 2zm55-30 41-4 58 2-19 2zM120 59h103l-30-4-36 1z',sun,.24);
+ let hills='';
+ const forest=(x,y,n,h,dy,shade)=>{
+  let d='';
+  for(let i=0;i<n;i++){
+   const height=(.45+.55*Math.abs(Math.sin(i*61.41+x)))*h;
+   const a=x+i*h*.15,b=y+i*dy+Math.sin(i*.7)*3;
+   d+='M'+a+' '+b+'l'+(-height*.18)+' 0 '+(height*.12)+' '+(-height*.42)+' '+(-height*.045)+' 0 '+(height*.105)+' '+(-height*.58)+' '+(height*.105)+' '+(height*.58)+' '+(-height*.045)+' 0 '+(height*.12)+' '+(height*.42)+'Z';
+  }
+  return shards(d,shade,1)
+ };
+ if(z===0){
+  hills+=poly('V55L40 50 90 61 143 45 189 69 227 53 239 56 258 66 302 57 350 65 399 43 440 50',far,.8);
+  hills+=poly('V60L80 41 140 70 182 67 220 78 255 83 309 63 328 64 365 44 440 65',mid);
+  hills+=shards('M0 84H440V120H0ZM255 80h37l13 5h-62z',horizon,1)+shards('M222 89h79l-31 2zm30 5h38l-18 2zm-6 7h66l-39-2zm17-14h44l-22-1z',sun,.74);
+  hills+=forest(320,86,42,21,-.85,near)+poly('V54L88 57 153 68 183 80 255 89 146 94 0 101M320 89 355 65 440 40V88H320',near);
+  hills+=forest(0,55,42,33,.93,near)+forest(300,111,35,38,-1.2,ink)+forest(0,73,30,46,1.37,ink);
+  hills+=poly('V61L72 87 132 93 178 107 232 115 320 107 362 92 440 59',ink);
+ }else if(z===1){
+  hills+=poly('V45L133 41 155 57 188 63 197 61 197 44 204 40 245 40 250 47 254 62 273 68 292 69 325 47 364 50 440 17',far,.9);
+  hills+=poly('V34L104 40 113 53 127 54 145 79 200 88 257 73 260 65 265 63 267 55 274 52 278 70 291 78 314 76 331 58 347 55 350 35 361 29 398 28 402 43 440 45',mid);
+  hills+=shards('M241 78 268 70l-3 10zm116-47 9-2-3 18-10 6zM326 71l18-15-8 12zM201 42l18-2-13 6z',sun,.22);
+  hills+=poly('V11L65 14 67 35 90 44 94 70 131 90 164 93 231 102 284 92 322 91 339 80 360 74 365 53 375 49 379 22 440 18',near);
+  hills+=poly('V39L111 85 120 103 181 111 247 121 304 111 354 101 365 91 391 84 402 64 414 57 420 41 440 43',ink);
+ }else{
+  hills+=poly('V23L71 40 120 35 165 63 182 50 215 68 253 41 270 59 291 68 344 29 382 43 440 26',far);
+  hills+=poly('V61L112 22 148 53 162 44 210 72 225 68 272 91 306 61 316 52 323 48 349 10 365 34 384 20 401 44 440 18',mid);
+  hills+=shards('M348 11 334 48 319 53 315 67 295 75 318 46 323 47zM162 44l22 17-11-3 10 11-27-13zM384 20l-5 25-7-8zM253 42l-12 22-8-4z',sun,.46);
+  hills+=poly('V12L49 39 100 33 137 70 186 78 194 74 251 101 287 98 303 88 328 83 338 64 347 64 365 45 379 50 402 31 416 5 440 27',near);
+  hills+=forest(318,113,43,20,-.94,ink)+poly('V26L90 61 114 83 164 91 184 102 277 119 311 110 352 100 368 93 418 56 440 33',ink);
+ }
+ const birds='<path d="M188 29q3-1 6 3 2-5 7-5m3-8q3 0 4 2t5-4m-47 18q3-1 5 2 2-4 6-4" stroke="'+ink+'" stroke-width="1.5" opacity=".8"/>';
+ return '<svg class="landscape" viewBox="0 0 440 120" aria-hidden="true" preserveAspectRatio="xMidYMid slice">'+sky+globe+clouds+hills+birds+'</svg>'
+}
+const coin=n=>'<span class="money">'+icon('coin')+fmt(n)+'</span>';
+const textPiece=(p,i)=>BONUS[p.n][i].replaceAll('$',dec(amt(p)));
+const titleOf=p=>textPiece(p,0);
+function describe(p){
+ if(p.n===9)return 'За каждую потраченную ступень союзникам даётся по '+dec(amt(p))+' ед. заряда.';
+ return textPiece(p,1)
+}
+const ownedCount=(p,spare=false)=>s.town.inventory.filter(q=>q.r===p.r&&q.n===p.n&&(!spare||(!q.broken&&!s.brought.some(item=>item.uid===q.uid)))).length;
+const rarity=p=>'<span class="rarity">'+RARITY[p.r]+'</span>';
+const glyph=p=>'<span class="token">'+icon(BONUS[p.n][2])+'</span>';
+const lootName=p=>titleOf(p)+' · '+RARITY[p.r]+'. '+describe(p);
+function atStake(list,z){
+ if(!list.length)return 'Без экипировки · рискуешь только добычей';
+ if(z===0)return 'При поражении экипировка останется целой';
+ if(z===1)return 'При поражении ремонт обойдётся в '+coin(repairs(list));
+ return 'При поражении потеряешь всё надетое · '+list.length+' шт.'
+}
+const heroColors=['','#f4bd6e','#82b8f9','#70dbb5','#bba4ff','#f1939d','#78d6eb'];
+function heroCard(u,i){
+ const h=HERO[u.id];
+ return '<article style="--hero:'+heroColors[u.id]+'"><button class="heroHeader" data-view="'+i+'" title="Герой '+u.id+' · Описание и замена">'+
+ '<span class="badge">'+icon(h.glyph)+'</span><span class="heroName"><b>'+nameOf(u)+'</b><small>'+h.type+'</small></span>'+icon('down')+'</button>'+
+ '<div class="cityStats"><span title="Здоровье">'+icon('heart')+fmt(u.hp)+'</span><span title="Урон и интервал между атаками">'+icon('bolt')+power(u)+' / '+dec(interval(u))+' с</span><span title="Шанс крита">'+icon('burst')+pct(chance(s,u))+'</span></div>'+
+ '<button class="gearLink" data-gear="'+i+'" title="Открыть склад для героя '+u.id+'">'+
+ (u.perks.length?u.perks.map(p=>'<span data-r="'+p.r+'" class="gearText">'+icon(BONUS[p.n][2])+titleOf(p)+'</span>').join(''):'<span class="gearText empty">'+icon('add')+'Надеть предмет</span>')+
+ '<small>'+u.perks.length+'/'+s.town.slots[u.id]+icon('swap')+'</small></button></article>'
+}
+function zoneCard(z){
+ return '<button class="zoneCard" data-z="'+z+'" aria-pressed="'+(s.town.zone===z)+'">'+
+ '<span class="view">'+panorama(z)+'<span class="tick">'+icon('check')+'</span><span class="zoneName">'+ZONES[z]+'</span></span>'+
+ '<span class="zoneMeta"><span>'+['Экипировка сохраняется','При поражении нужен ремонт','При поражении теряешь вещи'][z]+'</span><small>За 10-ю волну '+coin(reward(10,z))+'</small></span></button>'
+}
+function renderTown(){
+ const t=s.town,damage=t.inventory.filter(p=>p.broken).length;
+ set($('#record'),Math.max(...t.records)||'—');set($('#runs'),t.runs);
+ set($('#stock'),t.inventory.length);$('#stock').classList.toggle('warn',damage>0);
+ $('#store').title=damage?'Нужен ремонт · '+damage:'Экипировка и свободные предметы';
+ $('#teamGrid').innerHTML=s.heroes.map(heroCard).join('');
+ all('[data-view]').forEach((b,i)=>b.onclick=()=>openRoster(i));
+ all('[data-gear]').forEach((b,i)=>b.onclick=()=>openGear(i));
+ $('#zones').innerHTML=ZONES.map((v,i)=>zoneCard(i)).join('');
+ all('.zoneCard').forEach((b,i)=>b.onclick=()=>{
+  s.town.zone=i;renderRisk();save();tone([520,420,320][i])
+ });
+ renderRisk()
+}
+function renderRisk(){
+ const zone=s.town.zone,gear=carried(s);
+ all('.zoneCard').forEach((b,i)=>textAttr(b,'aria-pressed',zone===i));
+ $('#riskSummary').dataset.z=zone;
+ const damaged=s.town.inventory.filter(p=>p.broken).length;
+ $('#riskSummary').innerHTML='<div class="riskIcon">'+icon(zone===2?'warn':zone===1?'fix':'shield')+'</div><div><b>'+ZONES[zone]+' зона<span> · Экипировано '+gear.length+'</span></b><small>'+atStake(gear,zone)+'</small></div>';
+ if(damaged){
+   const b=document.createElement('button');b.className='plain brokenLink';b.innerHTML=icon('fix')+'Починить · '+damaged;
+   b.onclick=()=>{$('#sort').value='fix';openGear(0)};$('#riskSummary').appendChild(b)
+ }
+}
+function showChances(z){
+ $('#zoneTabs').innerHTML=ZONES.map((name,i)=>'<button data-z="'+i+'" aria-pressed="'+(i===z)+'">'+name+'</button>').join('');
+ all('#zoneTabs button').forEach((b,i)=>b.onclick=()=>showChances(i));
+ const header='<div class="chanceRow"><b>Волна</b>'+RARITY.map((r,i)=>'<span data-r="'+i+'" class="dot" title="'+r+'"></span>').join('')+icon('coin')+'</div>';
+ $('#oddsTable').innerHTML=header+rarityRows.map((_,j)=>{
+   const w=1+j*3,final=j===rarityRows.length-1,active=s.mode!=='city'&&s.town.zone===z&&s.wave>=w&&(final||s.wave<=w+2);
+   return '<div class="chanceRow'+(active?' here':'')+'"><b>'+w+(final?'+':'–'+(w+2))+'</b>'+odds(w,z).map((n,i)=>'<span data-r="'+i+'">'+(n?n+'%':'')+'</span>').join('')+'<b>'+fmt(reward(w,z))+(final?'+':'–'+fmt(reward(w+2,z)))+'</b></div>'
+ }).join('');
+ $('#legend').innerHTML=RARITY.map((r,i)=>'<small data-r="'+i+'"><span class="dot"></span>'+r+'</small>').join('');
+ set($('#zoneNote'),'Рекорд в зоне — '+(s.town.records[z]||'нет')+' · Выбор зоны доступен в городе.');
+ if(!$('#prob').open)openInfo($('#prob'))
+}
+let gearHero=0,repl=0;
+function openGear(i){
+ gearHero=i;repl=0;paintStock();openInfo($('#warehouse'));$('#inventory').scrollTop=0
+}
+function paintStock(msg=''){
+ const hero=s.heroes[gearHero],id=hero.id,eq=equipped(s,id),limit=s.town.slots[id];
+ const full=eq.length===limit,bag=s.town.inventory,broken=bag.filter(p=>p.broken),cost=repairs(broken);
+ if(!eq.some(p=>p.uid===repl))repl=full?eq[0].uid:0;
+ set($('#gearWallet'),fmt(s.bank));
+ set($('#gearNote'),msg);
+ $('#wearers').innerHTML=s.heroes.map((h,i)=>'<button aria-pressed="'+(i===gearHero)+'">'+icon(HERO[h.id].glyph)+'<span><b>'+nameOf(h)+'</b><small>'+h.perks.length+' из '+s.town.slots[h.id]+'</small></span></button>').join('');
+ all('#wearers button').forEach((b,i)=>b.onclick=()=>{gearHero=i;repl=0;paintStock()});
+ const unlockCost=OPEN[limit];
+ $('#loadout').innerHTML='<div class="line"><small>'+(full?'Выбери слот для замены':'Свободно слотов · '+(limit-eq.length))+'</small>'+
+ (unlockCost?'<button id="unlock" class="minor" '+(unlockCost>s.bank?'disabled':'')+' title="Открыть дополнительный слот навсегда">'+icon('lock')+'Ещё слот '+coin(unlockCost)+'</button>':'<small>Открыты все слоты</small>')+'</div>'+
+ '<div class="currentGear">'+eq.map(p=>'<div data-r="'+p.r+'" class="worn '+(repl===p.uid?'replace':'')+'"><button class="selectPiece" title="'+lootName(p)+'" data-pick="'+p.uid+'" '+(full?'':'disabled')+'>'+glyph(p)+titleOf(p)+'</button><button class="remove" title="Снять" aria-label="Снять '+titleOf(p)+'" data-off="'+p.uid+'">'+icon('close')+'</button></div>').join('')+Array.from({length:limit-eq.length},()=>'<div class="vacant">Пусто</div>').join('')+'</div>';
+ if(unlockCost)$('#unlock').onclick=()=>{if(unlock(s,id)){commitStock('Открыт новый слот');notes([440,660])}};
+ all('[data-pick]').forEach(b=>b.onclick=()=>{repl=Number(b.dataset.pick);paintStock()});
+ all('[data-off]').forEach(b=>b.onclick=()=>{if(equip(s,Number(b.dataset.off),0))commitStock('Предмет снят')});
+ const sort=$('#sort').value;
+ const list=bag.filter(p=>p.owner!==id).sort((a,b)=>
+   (sort==='fix'?Number(!!b.broken)-Number(!!a.broken):0)||
+   (sort==='effect'?a.n-b.n:0)||(['rare','effect'].includes(sort)?b.r-a.r:0)||b.uid-a.uid);
+ set($('#stockHead'),'На складе и у других · '+list.length);
+ $('#inventory').innerHTML=list.map(p=>{
+   const label=p.broken?'Нужен ремонт':p.owner?'Герой '+p.owner:'На складе';
+   const action=p.broken?'Ремонт '+coin(FIX[p.r]):full?'Заменить':p.owner?'Перенести':'Надеть';
+   return '<div class="gearRow" data-r="'+p.r+'">'+glyph(p)+'<div class="lootText"><b>'+titleOf(p)+'</b><small>'+describe(p)+'</small><small>'+rarity(p)+' · <span class="'+(p.broken?'bad':'')+'">'+label+'</span></small></div>'+
+   '<button class="minor" data-act="'+p.uid+'" '+(p.broken&&FIX[p.r]>s.bank?'disabled':'')+'>'+action+'</button></div>'
+ }).join('')||'<p class="emptyStock">Вынеси новые предметы из забега. Первый можно забрать бесплатно.</p>';
+ all('[data-act]').forEach(b=>b.onclick=()=>{
+   const uid=Number(b.dataset.act),p=findPiece(s,uid);
+   if(p.broken){if(repair(s,uid))commitStock('Починено · '+titleOf(p))}
+   else if(equip(s,uid,id,repl)){repl=uid;commitStock('Надето · '+titleOf(p))}
+ });
+ $('#fixAll').hidden=!broken.length;
+ $('#fixAll').innerHTML='Починить всё '+coin(cost);$('#fixAll').disabled=cost>s.bank;
+ $('#fixAll').onclick=()=>{if(repair(s))commitStock('Все вещи починены')};
+}
+function commitStock(msg){refresh();paintStock(msg);save();tone(520,.15)}
+$('#store').onclick=()=>openGear(0);
+$('#sort').onchange=()=>{paintStock();$('#inventory').scrollTop=0};
+$('#editTeam').onclick=()=>openRoster(0);
+$('#showOdds').onclick=$('#zoneInfo').onclick=$('#oddsChoice').onclick=()=>showChances(s.town.zone);
+$('#launch').onclick=()=>{
+ if(!launch(s))return;
+ enableAudio();clearFx();last=performance.now();acc=0;paused=false;refresh();save();window.scrollTo(0,0);notes([330,495]);
+};
+
+
+let picked=-1;
+function chooseRecipient(index){
+ picked=index;
+ const p=s.choices[picked];
+ all('.option').forEach((b,j)=>textAttr(b,'aria-pressed',j===index));
+ const panel=$('#recipients');panel.replaceChildren();
+ set($('#assign'),!p?'Сначала выбери эффект':'Кому дать улучшение?');
+ s.heroes.forEach((u,i)=>{
+   const b=document.createElement('button');
+   b.disabled=!p;b.className=p?'on':'';
+   const max=p?maxHP({...u,perks:[...u.perks,p]}):u.max;
+   const next=Math.min(max,u.hp+max-u.max+Math.round(max*recovery));
+   const note=HERO[u.id].type+' · '+Math.floor(u.energy+1e-7)+'/'+HERO[u.id].caps[2];
+   b.innerHTML='<b>'+nameOf(u)+'</b><span class="hp">'+fmt(next)+' / '+fmt(max)+'</span>'+segments()+'<small class="recipientNote">'+note+'</small>';
+   fillSegments(Array.from(b.querySelectorAll('.segs i')),u);
+   b.onclick=()=>{
+     if(choose(s,index,i)){
+       $('#choice').close();notes([495,660]);clearFx();refresh();save();
+       const now=odds(s.wave,s.town.zone),prior=odds(s.wave-1,s.town.zone);
+       const newTier=now.findIndex((v,j)=>v&&!prior[j]);
+       callout(newTier>=0?'В наградах — '+RARITY[newTier].toLowerCase()+' улучшение · '+now[newTier]+'%':nameOf(u)+' · '+titleOf(p),newTier>=0);
+     }
+   };
+   panel.appendChild(b);
+ });
+}
+function showChoice(){
+ const z=s.town.zone,cost=rerollPrice(s);
+ set($('#cleared'),'Волна '+s.wave+' пройдена · +'+fmt(reward(s.wave,z)));
+ set($('#risk'),'Добыча '+fmt(s.loot)+' · Следующая волна +'+fmt(reward(s.wave+1,z)));
+ const next=roundFoes(s.wave+1);
+ const dist=odds(s.wave+1,z),highest=dist.findLastIndex(n=>n>0);
+ $('#nextTier').dataset.r=highest;
+ set($('#nextTier'),RARITY[highest]+' · '+dist[highest]+'%');
+ set($('#forecast'),'У врагов '+fmt(next.reduce((v,f)=>v+f.max,0))+' ОЗ на троих · урон +'+Math.round((next.reduce((n,f)=>n+f.atk,0)/s.foes.reduce((n,f)=>n+f.atk,0)-1)*100)+'%');
+ $('#rollWallet').innerHTML='Запас '+coin(s.bank);
+ $('#reroll').disabled=s.bank<cost;
+ $('#reroll').title=s.bank<cost?'Недостаточно монет в запасе':'Обновить все три карточки. Следующая цена — '+fmt(2*cost);
+ set($('#reroll b'),fmt(cost));$('#options').replaceChildren();
+ for(const [index,p] of s.choices.entries()){
+   const b=document.createElement('button');b.className='option';b.dataset.r=p.r;
+   const n=ownedCount(p,true);
+   b.innerHTML='<span class="grade">'+glyph(p)+rarity(p)+'</span><strong>'+titleOf(p)+'</strong><small>'+describe(p)+'</small><small class="ownCount">'+(n?'В запасе · '+n:'Нет запасных')+'</small>'+icon('check');
+   b.onclick=()=>chooseRecipient(index);
+   $('#options').appendChild(b)
+ }
+ chooseRecipient(-1);if(!$('#choice').open)$('#choice').showModal()
+}
+$('#reroll').onclick=()=>{
+ if(!reroll(s))return;set($('#bank'),fmt(s.bank));save();showChoice();notes([330,440]);pulse($('#options'),1.3);
+};
+let packed=new Set();
+function openCheckout(){
+ if(s.mode!=='ready'||!s.cleared)return;
+ const list=s.found.slice().sort((a,b)=>b.r-a.r||b.wave-a.wave);
+ packed=new Set([list[0].uid]);
+ $('#returnInfo').innerHTML='Своя экипировка ('+s.brought.length+') и первая находка вернутся бесплатно. Неотмеченные находки исчезнут.';
+ $('#haul').innerHTML=list.map(p=>'<button class="gearRow" data-haul="'+p.uid+'" data-r="'+p.r+'">'+glyph(p)+
+ '<span class="lootText"><b>'+titleOf(p)+'</b><small>'+describe(p)+'</small><small>'+rarity(p)+' · Волна '+p.wave+' · Уже есть '+ownedCount(p)+'</small></span><span class="tick">'+icon('check')+'</span></button>').join('');
+ all('[data-haul]').forEach(b=>b.onclick=()=>{
+   const uid=+b.dataset.haul;
+   if(packed.has(uid))packed.delete(uid);
+   else packed.add(uid);
+   updateBill();
+ });
+ updateBill();$('#checkout').showModal();$('#checkout').scrollTop=0;$('#haul').scrollTop=0
+}
+function updateBill(){
+ all('[data-haul]').forEach(b=>textAttr(b,'aria-pressed',packed.has(+b.dataset.haul)));
+ const n=packed.size,fee=feeFor(n),left=s.loot+s.bank-fee,owed=fee-s.loot;
+ set($('#extra'),n===s.found.length?'Выбрано всё':n?'Следующий за '+fmt(feeFor(n+1)-fee):'Первый бесплатно');
+ const note=left<0?'Не хватает '+fmt(-left):!n?'Все находки останутся здесь':owed>0?'Из запаса уйдёт '+fmt(owed):n===s.found.length?'Все находки с собой':'Оставишь · '+(s.found.length-n);
+ $('#bill').innerHTML='<div><small>Добыча</small><b>+'+fmt(s.loot)+'</b></div><div><small>Вынос · '+n+' из '+s.found.length+'</small><b>'+(fee?'−'+fmt(fee):'Бесплатно')+'</b></div><div><small>Запас после выхода</small><b class="'+(left<0?'bad':'')+'">'+fmt(left)+'</b></div><small class="'+(owed>0||!n?'bad':'')+'">'+note+'</small>';
+ $('#confirm').disabled=left<0;
+}
+$('#confirm').onclick=()=>{
+ if(!packed.size&&!confirm('Оставить все новые предметы? Один можно вынести бесплатно.'))return;
+ if(extract(s,Array.from(packed))){$('#checkout').close();onFinished()}
+};
+function showReport(){
+ const loss=s.outcome==='loss',diff=s.bank-s.before,z=s.town.zone;
+ set($('#endTitle'),loss?'Отряд выбыл':'Эвакуация прошла успешно');
+ set($('#reason'),ZONES[z]+' зона · '+(loss?'Поражение на волне '+s.wave+'. Потеряно '+fmt(s.loot)+' монет.':'Получено монет за победы — '+fmt(s.loot)+'.'));
+ set($('#profit'),(diff>0?'+':'')+fmt(diff)+' за забег');
+ $('#profit').classList.toggle('minus',diff<0);
+ const totals=[0,1,2].map(n=>s.heroes.reduce((v,u)=>v+u.casts[n],0));
+ const summary=[['Пройдено волн',s.cleared],['Время в бою',time(s.totalTime)],['Ульты I / II / III',totals.join(' / ')],['Расходники и перебросы',fmt(s.spent)+' + '+fmt(s.rollCost)]];
+ if(!loss)summary.push(['Плата за вынос',fmt(s.fee)]);
+ summary.push(['Запас',fmt(s.before)+' → '+fmt(s.bank)]);
+ $('#results').innerHTML=statList(summary);
+ const action=z===1?'Сломано':'Потеряно из экипировки';
+ const message=!loss||!z?'Свои вещи целы · '+s.brought.length:action+' · '+s.brought.length+(z===1&&s.brought.length?' · Ремонт '+coin(repairs(s.brought)):'');
+ const gearChips=ls=>'<div class="lootChips">'+ls.map(p=>'<span data-r="'+p.r+'" title="'+lootName(p)+'">'+icon(BONUS[p.n][2])+titleOf(p)+'</span>').join('')+'</div>';
+ $('#reportLoot').innerHTML='<p>'+message+'</p>'+(loss&&z?gearChips(s.brought):'')+
+ '<p>'+(loss?'Потеряно находок · '+s.found.length:'Новых предметов на складе · '+s.taken.length)+'</p>'+gearChips(loss?s.found:s.taken);
+ $('#report').showModal();$('#report').scrollTop=0
+}
+function onFinished(){
+ paused=false;refresh();save();
+ if(s.mode==='choice'){
+   const fields=['#roster','#aboutUlt','#help','#keys','#zoneInfo'];
+   fields.forEach(x=>$(x).disabled=true);
+   if(!$('#callout').textContent)callout('Волна пройдена · +'+fmt(reward(s.wave,s.town.zone)));
+   setTimeout(()=>{
+     fields.forEach(x=>$(x).disabled=false);
+     if(s.mode==='choice'&&!$('#choice').open){notes([440,554,660]);showChoice()}
+   },reduced.matches?180:speed>=2?310:660)
+ }else if(s.mode==='end'){
+   notes(s.outcome==='loss'?[330,246,165]:[392,494,588,784]);showReport()
+ }
+}
+function returnToTown(clear=false){
+ s=clear?initial():city(s.bank,s.heroes.map(u=>u.id),s.town);wasRunning=false;paused=false;acc=0;
+ all('dialog[open]').forEach(n=>n.close());clearFx();refresh();save();window.scrollTo(0,0)
+}
+function clearFx(){
+ all('.float').forEach(f=>f.remove());clearTimeout(callTimer);set($('#callout'),'');
+ damageBatch.clear()
+}
+function combatButton(){
+ if($('dialog[open]'))return;
+ enableAudio();
+ if(s.mode==='ready'){startCombat(s);paused=false;notes([330,495])}
+ else if(s.mode==='fight')paused=!paused;
+ else return;
+ last=performance.now();acc=0;refresh();save()
+}
+function openInfo(dialog){
+ wasRunning=s.mode==='fight'&&!paused;
+ if(wasRunning){paused=true;refresh();save()}
+ if(!canSave)set($('#storeNote'),'Сохранение недоступно. Прогресс останется только до закрытия страницы.');
+ dialog.showModal();dialog.scrollTop=0;
+}
+function leaveInfo(){
+ if(wasRunning&&s.mode==='fight'&&!document.hidden) {
+   paused=false;last=performance.now();acc=0;refresh();
+ }
+ wasRunning=false;
+}
+$('#go').onclick=combatButton;
+$('#again').onclick=()=>returnToTown();
+$('#cash').onclick=openCheckout;
+$('#speed').onclick=()=>{speed=speed===1 ? 2 : speed===2 ? 4 : speed===4 ? .5 : 1;showPrefs();save()};
+$('#sound').onclick=()=>{sound=!sound;enableAudio();showPrefs();tone(494,.2);save()};
+$('#reset').onclick=()=>{
+ if(confirm('Удалить прогресс прототипа 3 и вернуть 500 монет?')){
+   $('#rules details').open=false;returnToTown(true)
+ }
+};
+$('#help').onclick=()=>openInfo($('#rules'));
+$('#keys').onclick=()=>{openInfo($('#rules'));$('#rules h3').scrollIntoView({block:'nearest'})};
+$('#roster').onclick=openRoster;
+$('#checkTeam').onclick=openRoster;
+$('#aboutUlt').onclick=openRoster;
+$('#cycle').onclick=cycle;
+all('[data-close]').forEach(b=>b.onclick=()=>b.closest('dialog').close());
+for(const d of [$('#rules'),$('#squad'),$('#prob')])d.addEventListener('close',leaveInfo);
+for(const d of [$('#choice'),$('#report')])d.addEventListener('cancel',e=>e.preventDefault());
+document.addEventListener('keydown',e=>{
+ if(e.ctrlKey||e.altKey||e.metaKey||e.repeat||s.mode==='city'||$('dialog[open]'))return;
+ const k=e.code.replace(/^Key/,'');
+ if(e.code==='Space'){e.preventDefault();combatButton()}
+ else if(e.key==='Escape'&&s.mode==='fight'&&!paused){e.preventDefault();combatButton()}
+ else if(['1','2','3'].includes(e.key)){e.preventDefault();activateItem(Number(e.key)-1)}
+ else if(k.length===1&&keys.includes(k)){e.preventDefault();activateUlt(keys.indexOf(k))}
+ else if(k.length===1&&targetKeys.includes(k)){e.preventDefault();selectHero(targetKeys.indexOf(k))}
+});
+function onBackground(){
+ wasRunning=false;
+ if(s.mode==='fight'){paused=true;refresh()}
+ save()
+}
+window.addEventListener('pagehide',onBackground);
+document.addEventListener('visibilitychange',()=>{if(document.hidden)onBackground();else last=performance.now()});
+let acc=0,last=performance.now(),savedAt=last;
+function frame(now) {
+ const delta=Math.max(0,Math.min(.2,(now-last)/1000));
+ last=now;
+ if(!paused&&s.mode==='fight') {
+   acc+=delta*speed;
+   while(acc>=DT&&s.mode==='fight'){
+     step(s,feedback);acc-=DT;
+   }
+   flush();
+   if(s.mode!=='fight')onFinished();
+   else {
+     updateBoard();
+     if(now-savedAt>=1000){savedAt=now;save()}
+   }
+ }
+ requestAnimationFrame(frame);
+}
+loadState();refresh();if(!canSave)notice('Без сохранения между сеансами');
+if(s.mode==='choice')showChoice();
+if(s.mode==='end')showReport();
+requestAnimationFrame(frame);
+
+
+
+</script>
+</body>
+</html>
